@@ -14,6 +14,7 @@ import pandas as pd
 
 OUT = os.path.join('..', 'site', 'app', 'tournaments.json')
 TODAY = datetime.date.today().isoformat()
+NC_FINALS_START = '2026-11-26'  # Nations Championship finals weekend: from here on, results are finals, not group Tests
 ALIAS = {'United States of America': 'United States', 'USA': 'United States', 'Hong Kong China': 'Hong Kong',
          'Czechia': 'Czech Republic'}
 
@@ -23,7 +24,7 @@ ALIAS = {'United States of America': 'United States', 'USA': 'United States', 'H
 # +1 for losing by 7 or fewer; 'bp_gs' adds 3 for a Grand Slam.  fmt 'series' = no table, just each team's record.
 TOURNAMENTS = [
     {'id': 'nc', 'g': 'm', 'name': 'Nations Championship', 'pat': r'^(\d{4}) Nations Championship( Southern Hemisphere Series)?$',
-     'fx': 'Nations Championship', 'pts': 'bp', 'espnTable': True,
+     'fx': 'Nations Championship', 'pts': 'bp', 'espnTable': True, 'finalsStart': NC_FINALS_START,
      'groups': [['Northern group', ['England', 'France', 'Ireland', 'Italy', 'Scotland', 'Wales']],
                 ['Southern group', ['New Zealand', 'South Africa', 'Australia', 'Argentina', 'Fiji', 'Japan']]],
      'liveUntil': {2026: '2026-11-29'},
@@ -257,8 +258,9 @@ def build_tournament(cfg, RES, FX):
     groups = cfg.get('groups') or [['', teams]]
     out['groups'] = []
     allknown = True
+    gd = ed[ed.date < cfg['finalsStart']] if cfg.get('finalsStart') else ed  # finals don't count in the group tables
     for gname, gteams in groups:
-        rows, known = table(ed, gteams, cfg['pts'])
+        rows, known = table(gd, gteams, cfg['pts'])
         if not known and cfg.get('espnTable'):
             rows, known = espn_bonus(rows, cfg['id'])
         allknown = allknown and known
@@ -330,7 +332,6 @@ def table_points(ms, os_, mt):
 # Southern group. UK times, which are UTC in late November.
 NC_FINALS = [(6, '2026-11-27T16:40Z'), (3, '2026-11-27T20:10Z'), (5, '2026-11-28T13:10Z'), (2, '2026-11-28T16:40Z'),
              (4, '2026-11-29T13:10Z'), (1, '2026-11-29T16:40Z')]
-NC_FINALS_START = '2026-11-26'
 
 
 def simulate_nc(c, RES, pts):
