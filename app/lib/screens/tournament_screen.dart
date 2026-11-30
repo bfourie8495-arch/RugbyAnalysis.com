@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/feeds.dart';
 import '../models/format.dart';
+import '../models/rounds.dart';
 import '../models/stage.dart';
 import '../state/app_controller.dart';
 import '../theme.dart';
@@ -13,9 +14,9 @@ import 'match_screen.dart';
 import 'team_screen.dart';
 import 'tournaments_screen.dart';
 
-/// One tournament: its tables (or each team's record, for a series), the
-/// model's predictions where there's a simulation, what's still to play and
-/// the latest results.
+/// One tournament: the latest round's scores and the next round's games first (what people open it
+/// for after a weekend), then its tables (or each team's record, for a series), the model's predictions
+/// where there's a simulation, and the rest of the fixtures and results.
 class TournamentScreen extends StatelessWidget {
   const TournamentScreen({super.key, required this.id});
 
@@ -25,6 +26,11 @@ class TournamentScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = AppScope.of(context);
     final t = c.tournaments?.byId(id);
+    // The latest round's scores and the next round's games go to the top; the rest stay further down.
+    final latest = t == null ? const <Result>[] : latestRound(t.results);
+    final next = t == null ? const <Fixture>[] : nextRound(t.fixtures);
+    final later = t == null ? const <Fixture>[] : t.fixtures.skip(next.length).toList();
+    final earlier = t == null ? const <Result>[] : [for (final r in t.results.reversed) if (!latest.contains(r)) r];
     return Scaffold(
       appBar: AppBar(title: const Text('Tournament')),
       body: t == null
@@ -50,32 +56,36 @@ class TournamentScreen extends StatelessWidget {
                   ],
                 ]),
               ),
+              if (latest.isNotEmpty) ...[
+                SectionTitle('Latest results', eyebrow: 'Just played', note: shortDate(latest.first.date)),
+                _list([for (final r in latest) _resultRow(context, t.gender, r)]),
+              ],
+              if (next.isNotEmpty) ...[
+                SectionTitle('Up next', note: next.length == 1 ? '1 match' : '${next.length} matches'),
+                _list([for (final f in next) _fixtureRow(context, t.gender, f)]),
+              ],
               if (t.isSeries) ..._series(context, t) else ..._tables(t),
               TitleMovesSection(tournament: t),
               if (t.sim != null) ..._predictions(context, c, t),
               TournamentStatsSection(tournament: t),
-              if (t.fixtures.isNotEmpty) ...[
-                SectionTitle('Still to play', note: '${t.fixtures.length} matches'),
-                _list([
-                  for (final f in t.fixtures)
-                    _fixtureRow(context, t.gender, f),
-                ]),
+              if (later.isNotEmpty) ...[
+                SectionTitle('Still to play', note: '${later.length} more matches'),
+                _list([for (final f in later) _fixtureRow(context, t.gender, f)]),
               ],
-              if (t.results.isNotEmpty) ...[
-                const SectionTitle('Latest results'),
-                _list([
-                  for (final r in t.results.reversed.take(12))
-                    ListTile(
-                      title: Text('${r.home} v ${r.away}', style: const TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: Text(shortDate(r.date), style: const TextStyle(color: RaColors.faint, fontSize: 12)),
-                      trailing: Text('${r.homeScore}–${r.awayScore}', style: displayStyle(16)),
-                      onTap: () => openResult(context, t.gender, r),
-                    ),
-                ]),
+              if (earlier.isNotEmpty) ...[
+                const SectionTitle('Earlier results'),
+                _list([for (final r in earlier.take(12)) _resultRow(context, t.gender, r)]),
               ],
             ]),
     );
   }
+
+  Widget _resultRow(BuildContext context, Gender gender, Result r) => ListTile(
+        title: Text('${r.home} v ${r.away}', style: const TextStyle(fontWeight: FontWeight.w600)),
+        subtitle: Text(shortDate(r.date), style: const TextStyle(color: RaColors.faint, fontSize: 12)),
+        trailing: Text('${r.homeScore}–${r.awayScore}', style: displayStyle(16)),
+        onTap: () => openResult(context, gender, r),
+      );
 
   Widget _list(List<Widget> children) => Container(
         decoration: cardDecoration(),

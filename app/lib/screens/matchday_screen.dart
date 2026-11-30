@@ -4,6 +4,7 @@ import '../models/alerts.dart';
 import '../models/clubs.dart';
 import '../models/feeds.dart';
 import '../models/format.dart';
+import '../models/rounds.dart';
 import '../state/app_controller.dart';
 import '../theme.dart';
 import '../widgets/club_tiles.dart';
@@ -13,8 +14,9 @@ import '../widgets/world_cup_strip.dart';
 import 'insights_screen.dart';
 import 'me_screen.dart';
 
-/// The first tab: the World Cup strip, this weekend's games worth watching,
-/// every upcoming Test with the model's pick, and the latest results.
+/// The first tab, in the order people look after a weekend: the scores from the last few days,
+/// this weekend's games worth watching, every upcoming Test with the model's pick, then the World Cup
+/// strip, talking points and earlier results.
 class MatchdayScreen extends StatelessWidget {
   const MatchdayScreen({super.key});
 
@@ -69,6 +71,9 @@ class MatchdayScreen extends StatelessWidget {
     final fixtures = [for (final f in side.fixtures) if (c.showAllTests || !c.isMinorTest(g, f.home, f.away)) f];
     final hidden = side.fixtures.length - fixtures.length;
     final results = [for (final r in side.results) if (c.showAllTests || !c.isMinorTest(g, r.home, r.away)) r];
+    // The last four days' scores go to the top; older ones stay at the bottom.
+    final recent = justPlayed(results, DateTime.now()).take(8).toList();
+    final earlier = [for (final r in results) if (!recent.contains(r)) r];
     final groups = <String, List<Fixture>>{};
     for (final f in fixtures.take(30)) {
       final k = f.kickOff?.toLocal();
@@ -77,9 +82,11 @@ class MatchdayScreen extends StatelessWidget {
       (groups[label] ??= []).add(f);
     }
     return [
-      const WorldCupStrip(),
-      const SizedBox(height: 12),
       GenderSwitch(value: g, onChanged: c.setGender),
+      if (recent.isNotEmpty) ...[
+        SectionTitle('Results', eyebrow: 'Just played', note: '${recent.length} ${recent.length == 1 ? 'Test' : 'Tests'}'),
+        TileList(children: [for (final r in recent) ResultTile(gender: g, result: r)]),
+      ],
       const SectionTitle('This weekend', eyebrow: 'Worth watching'),
       if (weekend.isNotEmpty)
         TileList(children: [
@@ -144,9 +151,13 @@ class MatchdayScreen extends StatelessWidget {
           hidden: hidden,
           onTap: () => c.setShowAllTests(!c.showAllTests),
         ),
+      const SizedBox(height: 12),
+      const WorldCupStrip(),
       TalkingPointsCard(gender: g),
-      const SectionTitle('Latest results'),
-      TileList(children: [for (final r in results.take(10)) ResultTile(gender: g, result: r)]),
+      if (earlier.isNotEmpty) ...[
+        SectionTitle(recent.isEmpty ? 'Latest results' : 'Earlier results'),
+        TileList(children: [for (final r in earlier.take(10)) ResultTile(gender: g, result: r)]),
+      ],
       const FooterLinks(),
     ];
   }

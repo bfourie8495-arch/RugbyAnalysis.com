@@ -397,7 +397,7 @@ class MatchStatsSection extends StatelessWidget {
     final facts = [
       if (d.ground.isNotEmpty) (Icons.stadium_outlined, [d.ground, if (d.city.isNotEmpty && !d.ground.contains(d.city)) d.city].join(', ')),
       if (d.crowd != null) (Icons.groups_outlined, 'Crowd ${_thousands(d.crowd!)}'),
-      if (d.referee.isNotEmpty) (Icons.sports_outlined, 'Referee ${d.referee}'),
+      if (d.referee.isNotEmpty) (Icons.sports_outlined, 'Referee ${d.refereeLabel}'),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (d.hasScoring || d.hasCards) ...[
