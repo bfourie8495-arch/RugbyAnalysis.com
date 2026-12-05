@@ -9,6 +9,7 @@ import collections, json, os, re, datetime
 import pandas as pd
 
 import insights as I
+import referees as R
 
 OUT = os.path.join('..', 'site', 'app', 'matchday.json')
 TODAY = datetime.date.today().isoformat()
@@ -81,6 +82,10 @@ def load(f):
     d = d[d.home_score.notna() & d.away_score.notna()].copy()
     for c in ('home_team', 'away_team'):
         d[c] = d[c].map(name)
+    # One spelling per referee, and the union they referee for (the flag beside their name in the app).
+    refs, countries = R.clean_all(d.referee, ISO)
+    d['referee'] = refs
+    d['referee_iso'] = [ISO.get(name(c), '') for c in countries]
     return d.sort_values('date', kind='stable')
 
 
@@ -300,6 +305,7 @@ def details(r):
     for col, key in (('referee', 'ref'), ('stadium', 'gr'), ('city', 'city')):
         v = getattr(r, col)
         if isinstance(v, str) and v.strip() and v.strip().lower() != 'nan': x[key] = v.strip()
+    if x.get('ref') and getattr(r, 'referee_iso', ''): x['refi'] = r.referee_iso
     att = num(r.attendance) if not isinstance(r.attendance, str) else (int(re.sub(r'\D', '', r.attendance)) if re.sub(r'\D', '', r.attendance) else None)
     if att: x['att'] = att
     return x

@@ -122,7 +122,7 @@ class MatchScreen extends StatelessWidget {
         OppositionSection(gender: gender, first: home, second: away),
         FormNumbersSection(gender: gender, first: home, second: away),
         GroundAndRefereeSection(
-            gender: gender, home: home, away: away, ground: f?.atGround ?? r?.atGround, referee: r?.withReferee, past: r != null),
+            gender: gender, home: home, away: away, ground: f?.atGround ?? r?.atGround, referee: r?.withReferee, refereeIso: r?.detail?.refereeIso ?? '', past: r != null),
         if (f?.pick != null) ...[
           const SizedBox(height: 12),
           const Text(

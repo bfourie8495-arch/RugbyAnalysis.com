@@ -74,15 +74,24 @@ Future<AppController> startApp(WidgetTester tester, {ChatService? chat}) async {
 }
 
 void main() {
-  testWidgets('Matchday shows the World Cup strip, fixtures with picks and results', (tester) async {
+  testWidgets('Matchday switches between fixtures with picks and results', (tester) async {
     await startApp(tester);
-    expect(find.textContaining('Rugby World Cup 2027'), findsWidgets);
+    // The test feed's games are weeks old, so Matchday opens on Fixtures.
+    await tester.tap(textIn(MatchdayScreen, 'Fixtures'));
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Up next'), 300, scrollable: listOf(MatchdayScreen));
     expect(find.text('Up next'), findsOneWidget);
     await scrollTo(tester, MatchdayScreen, find.text('Model pick '));
     expect(find.text('Model pick '), findsWidgets);
-    await tester.scrollUntilVisible(find.text('Latest results'), 300, scrollable: listOf(MatchdayScreen));
-    expect(find.text('Latest results'), findsOneWidget);
+    await scrollTo(tester, MatchdayScreen, find.textContaining('Rugby World Cup 2027'));
+    expect(find.textContaining('Rugby World Cup 2027'), findsWidgets);
+    expect(textIn(MatchdayScreen, 'Latest results'), findsNothing);
+    await tester.drag(listOf(MatchdayScreen), const Offset(0, 5000));
+    await tester.pumpAndSettle();
+    await tester.tap(textIn(MatchdayScreen, 'Results'));
+    await tester.pumpAndSettle();
+    expect(textIn(MatchdayScreen, 'Latest results'), findsOneWidget);
+    expect(textIn(MatchdayScreen, 'Up next'), findsNothing);
   });
 
   testWidgets('Tournaments open a table with predictions', (tester) async {
@@ -91,6 +100,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(textIn(TournamentsScreen, 'Nations Championship 2026'));
     await tester.pumpAndSettle();
+    // Results / Fixtures sits above the tables.
+    await tester.tap(textIn(TournamentScreen, 'Results'));
+    await tester.pumpAndSettle();
+    expect(textIn(TournamentScreen, 'Latest results'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Northern group'), 300, scrollable: listOf(TournamentScreen));
     expect(find.text('Northern group'), findsWidgets);
     await tester.scrollUntilVisible(find.text('Who wins it?'), 300, scrollable: listOf(TournamentScreen));
     expect(find.text('Who wins it?'), findsOneWidget);

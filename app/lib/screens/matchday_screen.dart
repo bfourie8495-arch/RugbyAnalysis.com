@@ -4,6 +4,7 @@ import '../models/alerts.dart';
 import '../models/clubs.dart';
 import '../models/feeds.dart';
 import '../models/format.dart';
+import '../models/rounds.dart';
 import '../state/app_controller.dart';
 import '../theme.dart';
 import '../widgets/club_tiles.dart';
@@ -13,8 +14,10 @@ import '../widgets/world_cup_strip.dart';
 import 'insights_screen.dart';
 import 'me_screen.dart';
 
-/// The first tab: the World Cup strip, this weekend's games worth watching,
-/// every upcoming Test with the model's pick, and the latest results.
+/// The first tab. Under the men/women switch, a Results / Fixtures switch: Results (the last few days'
+/// scores, then earlier ones) or Fixtures (this weekend's games worth watching, your clubs, every
+/// upcoming Test with the model's pick). It opens on Results just after a weekend. The World Cup strip
+/// and talking points follow either.
 class MatchdayScreen extends StatelessWidget {
   const MatchdayScreen({super.key});
 
@@ -69,6 +72,11 @@ class MatchdayScreen extends StatelessWidget {
     final fixtures = [for (final f in side.fixtures) if (c.showAllTests || !c.isMinorTest(g, f.home, f.away)) f];
     final hidden = side.fixtures.length - fixtures.length;
     final results = [for (final r in side.results) if (c.showAllTests || !c.isMinorTest(g, r.home, r.away)) r];
+    // The last four days' scores lead the Results side, which is where Matchday opens just after games.
+    final recent = justPlayed(results, DateTime.now()).take(8).toList();
+    final earlier = [for (final r in results) if (!recent.contains(r)) r];
+    final screen = 'matchday-${g.name}';
+    final view = c.viewFor(screen, defaultView(justPlayed: recent.isNotEmpty, hasFixtures: fixtures.isNotEmpty));
     final groups = <String, List<Fixture>>{};
     for (final f in fixtures.take(30)) {
       final k = f.kickOff?.toLocal();
@@ -77,76 +85,88 @@ class MatchdayScreen extends StatelessWidget {
       (groups[label] ??= []).add(f);
     }
     return [
-      const WorldCupStrip(),
-      const SizedBox(height: 12),
       GenderSwitch(value: g, onChanged: c.setGender),
-      const SectionTitle('This weekend', eyebrow: 'Worth watching'),
-      if (weekend.isNotEmpty)
-        TileList(children: [
-          for (final w in weekend.take(6))
-            FixtureTile(
-              gender: w.gender,
-              fixture: w.fixture,
-              tag: Tag(
-                  switch (w.reason) {
-                    WatchReason.yourTeam => mine(w) ? 'Your team' : 'You follow',
-                    WatchReason.bigGame => 'Big game',
-                    WatchReason.reminder => 'Reminder',
-                  },
-                  strong: mine(w)),
-            ),
-        ])
-      else
-        RaCard(
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MeScreen(standalone: true))),
-          child: const Row(children: [
-            Icon(Icons.notifications_none, color: RaColors.gold),
-            SizedBox(width: 12),
-            Expanded(
-              child: Text('Follow a team or switch on big games, and the games worth watching show up here.',
-                  style: TextStyle(color: RaColors.muted)),
-            ),
-            Icon(Icons.chevron_right, color: RaColors.faint),
-          ]),
-        ),
-      if (!c.alerts.on && weekend.isNotEmpty) ...[
-        const SizedBox(height: 10),
-        _AlertsCta(onTap: () async {
-          final ok = await c.turnOnAlerts();
-          if (!context.mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text(ok ? 'Alerts on. Your heads-up comes on Thursday evening.' : 'Alerts are blocked in your phone’s settings.')));
-        }),
-      ],
-      if (_clubGames(c) case final games when games.isNotEmpty) ...[
-        const SectionTitle('Your clubs', eyebrow: 'Next games', note: 'Your time'),
-        TileList(children: [for (final g in games) ClubGameTile(game: g)]),
-      ],
-      SectionTitle('Up next', eyebrow: 'Matchday', note: fixtures.isEmpty ? null : '${fixtures.length} scheduled'),
-      if (groups.isEmpty)
-        EmptyNote('No ${g == Gender.men ? 'men’s' : 'women’s'} Tests scheduled', 'The latest results are below.')
-      else
-        for (final e in groups.entries) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(2, 6, 0, 8),
-            child: Text(e.key,
-                style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: e.key.startsWith('Today') ? RaColors.gold : RaColors.ink)),
-          ),
-          TileList(children: [for (final f in e.value) FixtureTile(gender: g, fixture: f)]),
-          const SizedBox(height: 8),
+      const SizedBox(height: 10),
+      GamesSwitch(value: view, onChanged: (v) => c.setView(screen, v)),
+      if (view == GamesView.results) ...[
+        if (recent.isNotEmpty) ...[
+          SectionTitle('Just played', eyebrow: 'Results', note: '${recent.length} ${recent.length == 1 ? 'Test' : 'Tests'}'),
+          TileList(children: [for (final r in recent) ResultTile(gender: g, result: r)]),
         ],
-      if (hidden > 0 || c.showAllTests)
-        _ShowAllButton(
-          showingAll: c.showAllTests,
-          hidden: hidden,
-          onTap: () => c.setShowAllTests(!c.showAllTests),
-        ),
+        if (earlier.isNotEmpty) ...[
+          SectionTitle(recent.isEmpty ? 'Latest results' : 'Earlier results'),
+          TileList(children: [for (final r in earlier.take(10)) ResultTile(gender: g, result: r)]),
+        ],
+        if (results.isEmpty) const EmptyNote('No results yet', 'Scores show here once the games are played.'),
+      ] else ...[
+        const SectionTitle('This weekend', eyebrow: 'Worth watching'),
+        if (weekend.isNotEmpty)
+          TileList(children: [
+            for (final w in weekend.take(6))
+              FixtureTile(
+                gender: w.gender,
+                fixture: w.fixture,
+                tag: Tag(
+                    switch (w.reason) {
+                      WatchReason.yourTeam => mine(w) ? 'Your team' : 'You follow',
+                      WatchReason.bigGame => 'Big game',
+                      WatchReason.reminder => 'Reminder',
+                    },
+                    strong: mine(w)),
+              ),
+          ])
+        else
+          RaCard(
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MeScreen(standalone: true))),
+            child: const Row(children: [
+              Icon(Icons.notifications_none, color: RaColors.gold),
+              SizedBox(width: 12),
+              Expanded(
+                child: Text('Follow a team or switch on big games, and the games worth watching show up here.',
+                    style: TextStyle(color: RaColors.muted)),
+              ),
+              Icon(Icons.chevron_right, color: RaColors.faint),
+            ]),
+          ),
+        if (!c.alerts.on && weekend.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          _AlertsCta(onTap: () async {
+            final ok = await c.turnOnAlerts();
+            if (!context.mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                content: Text(ok ? 'Alerts on. Your heads-up comes on Thursday evening.' : 'Alerts are blocked in your phone’s settings.')));
+          }),
+        ],
+        if (_clubGames(c) case final games when games.isNotEmpty) ...[
+          const SectionTitle('Your clubs', eyebrow: 'Next games', note: 'Your time'),
+          TileList(children: [for (final g in games) ClubGameTile(game: g)]),
+        ],
+        SectionTitle('Up next', eyebrow: 'Matchday', note: fixtures.isEmpty ? null : '${fixtures.length} scheduled'),
+        if (groups.isEmpty)
+          EmptyNote('No ${g == Gender.men ? 'men’s' : 'women’s'} Tests scheduled', 'Switch to Results for the latest scores.')
+        else
+          for (final e in groups.entries) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(2, 6, 0, 8),
+              child: Text(e.key,
+                  style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: e.key.startsWith('Today') ? RaColors.gold : RaColors.ink)),
+            ),
+            TileList(children: [for (final f in e.value) FixtureTile(gender: g, fixture: f)]),
+            const SizedBox(height: 8),
+          ],
+        if (hidden > 0 || c.showAllTests)
+          _ShowAllButton(
+            showingAll: c.showAllTests,
+            hidden: hidden,
+            onTap: () => c.setShowAllTests(!c.showAllTests),
+          ),
+      ],
+      const SizedBox(height: 12),
+      const WorldCupStrip(),
       TalkingPointsCard(gender: g),
-      const SectionTitle('Latest results'),
-      TileList(children: [for (final r in results.take(10)) ResultTile(gender: g, result: r)]),
       const FooterLinks(),
     ];
   }

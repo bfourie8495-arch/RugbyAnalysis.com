@@ -55,6 +55,12 @@ Color _hex(String s, Color fallback) {
   return v == null || h.length != 6 ? fallback : Color(0xFF000000 | v);
 }
 
+/// A referee's name with their union's flag in front, or just the name when the union isn't known.
+String refereeWithFlag(String name, String iso) {
+  final f = flagEmoji(iso);
+  return f.isEmpty ? name : '$f $name';
+}
+
 class Nation {
   const Nation({required this.name, required this.code, required this.iso, required this.primary, required this.onPrimary, this.nick = ''});
 
@@ -217,21 +223,25 @@ int? _intOrNull(Object? x) => x is num ? x.toInt() : null;
 
 /// What the record holds about a Test beyond the score.
 class MatchDetail {
-  MatchDetail._(this.home, this.away, this.referee, this.ground, this.city, this.crowd);
+  MatchDetail._(this.home, this.away, this.referee, this.ground, this.city, this.crowd, [this.refereeIso = '']);
 
   /// Null when the feed has nothing beyond the score.
   static MatchDetail? fromJson(Map<String, dynamic> j) {
     const keys = ['ht', 'at', 'hy', 'ay', 'hsc', 'asc', 'ref', 'gr', 'att'];
     if (!keys.any(j.containsKey)) return null;
-    return MatchDetail._(SideDetail.fromJson(j, 'h'), SideDetail.fromJson(j, 'a'), _str(j['ref']), _str(j['gr']), _str(j['city']), _intOrNull(j['att']));
+    return MatchDetail._(SideDetail.fromJson(j, 'h'), SideDetail.fromJson(j, 'a'), _str(j['ref']), _str(j['gr']), _str(j['city']), _intOrNull(j['att']), _str(j['refi']));
   }
 
   final SideDetail home;
   final SideDetail away;
   final String referee;
+  final String refereeIso; // the referee's union, ISO code ('gb-eng'), '' when not known
   final String ground;
   final String city;
   final int? crowd;
+
+  /// "Referee 🇳🇿 Ben O'Keeffe": the flag of the referee's union before the name, when it's known.
+  String get refereeLabel => refereeWithFlag(referee, refereeIso);
 
   bool get hasScoring => home.tries != null && away.tries != null;
   bool get hasCards => home.yellow != null && away.yellow != null;

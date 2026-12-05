@@ -70,13 +70,14 @@ class UpsetLine extends StatelessWidget {
 
 /// Both teams' records at the ground, and (for a result) with the referee.
 class GroundAndRefereeSection extends StatelessWidget {
-  const GroundAndRefereeSection({super.key, required this.gender, required this.home, required this.away, this.ground, this.referee, this.past = false});
+  const GroundAndRefereeSection({super.key, required this.gender, required this.home, required this.away, this.ground, this.referee, this.refereeIso = '', this.past = false});
 
   final Gender gender;
   final String home;
   final String away;
   final PairRecord? ground;
   final PairRecord? referee;
+  final String refereeIso; // the referee's union, for the flag before their name
   final bool past; // a result: the records as they stood before it
 
   @override
@@ -111,7 +112,7 @@ class GroundAndRefereeSection extends StatelessWidget {
       const SectionTitle('Ground and referee'),
       if (g != null) block('At ${g.name}', g),
       if (g != null && r != null) const SizedBox(height: 10),
-      if (r != null) block('With ${r.name} refereeing', r),
+      if (r != null) block('With ${refereeWithFlag(r.name, refereeIso)} refereeing', r),
     ]);
   }
 }

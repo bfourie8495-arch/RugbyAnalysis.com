@@ -8,6 +8,7 @@ import '../models/alerts.dart';
 import '../models/chat.dart';
 import '../models/clubs.dart';
 import '../models/feeds.dart';
+import '../models/rounds.dart';
 import '../models/live.dart';
 import '../services/backend.dart';
 import '../services/chat_service.dart';
@@ -233,6 +234,18 @@ class AppController extends ChangeNotifier {
     final k = followKey(g, team);
     follows = {k, ...follows.where((x) => x != k)};
     _changed();
+  }
+
+  /// The Results / Fixtures switch, per screen ('matchday-m', 'matchday-w', a tournament id). Kept while
+  /// the app runs, not saved, so after the next weekend each screen opens on its default again.
+  final Map<String, GamesView> _views = {};
+
+  GamesView viewFor(String screen, GamesView fallback) => _views[screen] ?? fallback;
+
+  void setView(String screen, GamesView v) {
+    if (_views[screen] == v) return;
+    _views[screen] = v;
+    notifyListeners();
   }
 
   /// Matchday hides Tests between smaller nations unless you ask for them (see [isMinorTest]).
