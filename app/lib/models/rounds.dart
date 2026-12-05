@@ -44,3 +44,17 @@ List<Fixture> nextRound(List<Fixture> fixtures, {int span = 6}) {
       if (_day(f.date) case final d? when !d.isAfter(until)) f
   ];
 }
+
+/// The Results / Fixtures switch at the top of Matchday and of each tournament.
+enum GamesView {
+  results('Results'),
+  fixtures('Fixtures');
+
+  const GamesView(this.label);
+  final String label;
+}
+
+/// Which side of the switch a screen opens on: Results just after games (something in the last few
+/// days), or when nothing is left to play; otherwise Fixtures.
+GamesView defaultView({required bool justPlayed, required bool hasFixtures}) =>
+    justPlayed || !hasFixtures ? GamesView.results : GamesView.fixtures;

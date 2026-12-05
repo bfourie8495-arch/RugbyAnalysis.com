@@ -51,6 +51,18 @@ void main() {
     });
   });
 
+  group('Results / Fixtures switch', () {
+    test('opens on Results just after games', () {
+      expect(defaultView(justPlayed: true, hasFixtures: true), GamesView.results);
+    });
+    test('opens on Fixtures midweek', () {
+      expect(defaultView(justPlayed: false, hasFixtures: true), GamesView.fixtures);
+    });
+    test('opens on Results when nothing is left to play', () {
+      expect(defaultView(justPlayed: false, hasFixtures: false), GamesView.results);
+    });
+  });
+
   group('referee flag', () {
     test('the union’s flag goes before the name', () {
       expect(refereeWithFlag("Ben O'Keeffe", 'nz'), "🇳🇿 Ben O'Keeffe");

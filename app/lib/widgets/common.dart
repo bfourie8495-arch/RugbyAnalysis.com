@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/feeds.dart';
+import '../models/rounds.dart';
 import '../models/format.dart';
 import '../theme.dart';
 
@@ -279,6 +280,39 @@ class GenderSwitch extends StatelessWidget {
         foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? RaColors.onGold : RaColors.muted),
         side: const WidgetStatePropertyAll(BorderSide(color: RaColors.line2)),
         textStyle: const WidgetStatePropertyAll(TextStyle(fontWeight: FontWeight.w700, fontFamily: body)),
+      ),
+    );
+  }
+}
+
+/// Results or Fixtures, side by side at the top of Matchday and of each tournament, so people pick
+/// which they want instead of scrolling past one to reach the other. Styled like [GenderSwitch].
+class GamesSwitch extends StatelessWidget {
+  const GamesSwitch({super.key, required this.value, required this.onChanged, this.counts = const {}});
+
+  final GamesView value;
+  final ValueChanged<GamesView> onChanged;
+  final Map<GamesView, int> counts; // shown after the label when given: "Fixtures 6"
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: SegmentedButton<GamesView>(
+        segments: [
+          for (final v in GamesView.values)
+            ButtonSegment(value: v, label: Text(counts[v] == null ? v.label : '${v.label} ${counts[v]}')),
+        ],
+        selected: {value},
+        showSelectedIcon: false,
+        onSelectionChanged: (s) => onChanged(s.first),
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? RaColors.ink : RaColors.card),
+          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? RaColors.onGold : RaColors.muted),
+          side: const WidgetStatePropertyAll(BorderSide(color: RaColors.line2)),
+          textStyle: const WidgetStatePropertyAll(TextStyle(fontWeight: FontWeight.w700, fontFamily: body)),
+          minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
+        ),
       ),
     );
   }

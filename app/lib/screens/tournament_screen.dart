@@ -14,9 +14,9 @@ import 'match_screen.dart';
 import 'team_screen.dart';
 import 'tournaments_screen.dart';
 
-/// One tournament: the latest round's scores and the next round's games first (what people open it
-/// for after a weekend), then its tables (or each team's record, for a series), the model's predictions
-/// where there's a simulation, and the rest of the fixtures and results.
+/// One tournament: under the header, a Results / Fixtures switch (the latest round first, then the
+/// rest; it opens on Results in the days after a round, or once everything is played), then its tables
+/// (or each team's record, for a series) and the model's predictions where there's a simulation.
 class TournamentScreen extends StatelessWidget {
   const TournamentScreen({super.key, required this.id});
 
@@ -31,6 +31,11 @@ class TournamentScreen extends StatelessWidget {
     final next = t == null ? const <Fixture>[] : nextRound(t.fixtures);
     final later = t == null ? const <Fixture>[] : t.fixtures.skip(next.length).toList();
     final earlier = t == null ? const <Result>[] : [for (final r in t.results.reversed) if (!latest.contains(r)) r];
+    final view = c.viewFor(
+        id,
+        defaultView(
+            justPlayed: t != null && justPlayed(latest, DateTime.now()).isNotEmpty,
+            hasFixtures: t != null && t.fixtures.isNotEmpty));
     return Scaffold(
       appBar: AppBar(title: const Text('Tournament')),
       body: t == null
@@ -56,26 +61,35 @@ class TournamentScreen extends StatelessWidget {
                   ],
                 ]),
               ),
-              if (latest.isNotEmpty) ...[
-                SectionTitle('Latest results', eyebrow: 'Just played', note: shortDate(latest.first.date)),
-                _list([for (final r in latest) _resultRow(context, t.gender, r)]),
+              if (t.fixtures.isNotEmpty || t.results.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                GamesSwitch(value: view, onChanged: (v) => c.setView(id, v)),
               ],
-              if (next.isNotEmpty) ...[
-                SectionTitle('Up next', note: next.length == 1 ? '1 match' : '${next.length} matches'),
-                _list([for (final f in next) _fixtureRow(context, t.gender, f)]),
+              if (view == GamesView.results) ...[
+                if (latest.isNotEmpty) ...[
+                  SectionTitle('Latest results', eyebrow: 'Just played', note: shortDate(latest.first.date)),
+                  _list([for (final r in latest) _resultRow(context, t.gender, r)]),
+                ],
+                if (earlier.isNotEmpty) ...[
+                  const SectionTitle('Earlier results'),
+                  _list([for (final r in earlier.take(12)) _resultRow(context, t.gender, r)]),
+                ],
+                if (latest.isEmpty) const EmptyNote('No results yet', 'Scores show here once the first games are played.'),
+              ] else ...[
+                if (next.isNotEmpty) ...[
+                  SectionTitle('Up next', note: next.length == 1 ? '1 match' : '${next.length} matches'),
+                  _list([for (final f in next) _fixtureRow(context, t.gender, f)]),
+                ],
+                if (later.isNotEmpty) ...[
+                  SectionTitle('Still to play', note: '${later.length} more matches'),
+                  _list([for (final f in later) _fixtureRow(context, t.gender, f)]),
+                ],
+                if (next.isEmpty) const EmptyNote('All played', 'Every game is done. Switch to Results for the scores.'),
               ],
               if (t.isSeries) ..._series(context, t) else ..._tables(t),
               TitleMovesSection(tournament: t),
               if (t.sim != null) ..._predictions(context, c, t),
               TournamentStatsSection(tournament: t),
-              if (later.isNotEmpty) ...[
-                SectionTitle('Still to play', note: '${later.length} more matches'),
-                _list([for (final f in later) _fixtureRow(context, t.gender, f)]),
-              ],
-              if (earlier.isNotEmpty) ...[
-                const SectionTitle('Earlier results'),
-                _list([for (final r in earlier.take(12)) _resultRow(context, t.gender, r)]),
-              ],
             ]),
     );
   }
