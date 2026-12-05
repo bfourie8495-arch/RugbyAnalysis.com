@@ -380,6 +380,7 @@ __FIXTURES__
 <div class="k">Go further</div>
 <a class="btn app" href="__APP__"><span>Get the app<small>Kick-off alerts, live tables, club rugby and chat with friends. <b>Android, now in testing.</b></small></span><span aria-hidden="true">&rarr;</span></a>
 <a class="btn" href="/clubs.html"><span>Club rugby<small>Tables, fixtures and form for ten competitions</small></span><span aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="/discipline"><span>The disciplinary table<small>Who gets the longest bans? Every Test hearing since 2023</small></span><span aria-hidden="true">&rarr;</span></a>
 <a class="btn" href="/"><span>Every Test since 1871<small>Head to heads, team records and the Match Centre</small></span><span aria-hidden="true">&rarr;</span></a>
 __VIDEO__
 <div class="k">Follow</div>
