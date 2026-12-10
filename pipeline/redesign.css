@@ -65,6 +65,8 @@ table,.res .sc,.lt .sc,.pm .sc,.cr .sc,.final .sc,.fx1 .tm{font-variant-numeric:
   .brand span{display:inline;font-size:17px}
   .mosaic{display:none}
 }
+/* touch screens: the header switches are at least 44px tall to tap */
+@media (pointer:coarse){.seg2>*,.gsw button,.lgsw button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
 
 /* nation / club rail: quiet tabs, team-colour underline on the current one */
 .picker .wrap:not(.tb){gap:2px;padding-block:0;align-items:stretch;scroll-snap-type:x proximity;scrollbar-width:none}
