@@ -156,7 +156,7 @@ class LeagueView extends StatelessWidget {
           ],
           if (l.how.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text(l.how, style: const TextStyle(fontSize: 13, color: Color(0xFFE6E9F0), height: 1.4)),
+            Text(l.how, style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.88), height: 1.4)),
           ],
         ]),
       ),

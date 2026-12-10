@@ -10,7 +10,9 @@ class RaColors {
   static const cardHi = Color(0xFF1A2C48); // a highlighted row (your team)
   static const line = Color(0xFF1F3355); // card borders and dividers
   static const line2 = Color(0xFF2A4066); // chips and input borders
+  static const lineHi = Color(0xFF2F4A78); // the edge of a highlighted card (cardHi)
   static const track = Color(0xFF22365A); // empty part of a bar
+  static const draw = Color(0xFF3A4A66); // the drawn part of a won/drawn/lost bar
   static const gold = Color(0xFFC9A24B);
   static const goldSoft = Color(0xFFE2C47C);
   static const ink = Color(0xFFF4EFE4); // main text

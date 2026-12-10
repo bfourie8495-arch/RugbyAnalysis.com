@@ -24,7 +24,7 @@ class SplitBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final total = values.fold(0, (a, b) => a + b);
-    const colours = [RaColors.gold, Color(0xFF3A4A66), RaColors.away];
+    const colours = [RaColors.gold, RaColors.draw, RaColors.away];
     return ClipRRect(
       borderRadius: BorderRadius.circular(height / 2),
       child: SizedBox(
