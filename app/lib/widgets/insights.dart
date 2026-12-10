@@ -26,7 +26,7 @@ class UpsetTag extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
         decoration: BoxDecoration(color: RaColors.gold, borderRadius: BorderRadius.circular(6)),
-        child: const Text('UPSET', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: RaColors.onGold, letterSpacing: 0.6)),
+        child: Text('UPSET', style: capsLabel(color: RaColors.onGold, size: 10)),
       );
 }
 
@@ -225,7 +225,7 @@ class _ResultChip extends StatelessWidget {
         Text('$score–$against', style: displayStyle(15)),
         // An upset says so in words: the gold box alone would mean opposite things for a win and a defeat.
         Text(oddsBeaten ? (won ? 'UPSET WIN' : 'UPSET LOSS') : won ? 'WON' : drew ? 'DRAW' : 'LOST',
-            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: oddsBeaten ? RaColors.gold : won ? RaColors.ink : RaColors.muted, letterSpacing: 0.6)),
+            style: capsLabel(color: oddsBeaten ? RaColors.gold : won ? RaColors.ink : RaColors.muted, size: 10)),
       ]),
     );
   }

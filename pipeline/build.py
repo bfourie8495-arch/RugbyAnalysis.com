@@ -36,6 +36,7 @@ t10flags={slug(n):'data:image/png;base64,'+base64.b64encode(open(f'flags/{slug(n
 O=[{'id':slug(n),'name':n,**{k:v for k,v in oth[n].items()}} for n in others]
 s=s.replace('__FIX__',open('fixtures.json').read())
 s=s.replace('__STATS__',open('stats_tests.json').read()).replace('__PLAYERS__',open('players.json').read())
+s=s.replace('__CSS__',open('shared_style.css').read())
 s=s.replace('/*__REDESIGN__*/',open('redesign.css').read())
 # Match Centre landing page and two-team head-to-head (kept in their own files)
 s=s.replace('/*__MATCHDAY_CSS__*/',open('matchday.css').read()).replace('/*__MATCHDAY_JS__*/',open('stories.js').read()+open('matchday.js').read())

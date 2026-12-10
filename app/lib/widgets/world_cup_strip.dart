@@ -45,7 +45,7 @@ class WorldCupStrip extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: RaColors.cardHi,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: const BorderSide(color: Color(0xFF2F4A78))),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: const BorderSide(color: RaColors.lineHi)),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => WorldCupScreen(initialGender: c.gender))),

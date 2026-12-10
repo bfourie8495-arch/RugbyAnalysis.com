@@ -61,7 +61,7 @@ class MatchScreen extends StatelessWidget {
     final middle = r != null
         ? Column(children: [
             Text('${r.homeScore}–${r.awayScore}', style: displayStyle(30, weight: FontWeight.w800)),
-            const Text('FULL TIME', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1, color: RaColors.faint)),
+            Text('FULL TIME', style: capsLabel()),
           ])
         : lv != null
             ? LiveScore(game: lv, home: home, away: away)

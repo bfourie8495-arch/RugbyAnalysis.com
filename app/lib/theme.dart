@@ -10,7 +10,9 @@ class RaColors {
   static const cardHi = Color(0xFF1A2C48); // a highlighted row (your team)
   static const line = Color(0xFF1F3355); // card borders and dividers
   static const line2 = Color(0xFF2A4066); // chips and input borders
+  static const lineHi = Color(0xFF2F4A78); // the edge of a highlighted card (cardHi)
   static const track = Color(0xFF22365A); // empty part of a bar
+  static const draw = Color(0xFF3A4A66); // the drawn part of a won/drawn/lost bar
   static const gold = Color(0xFFC9A24B);
   static const goldSoft = Color(0xFFE2C47C);
   static const ink = Color(0xFFF4EFE4); // main text
@@ -39,6 +41,11 @@ BoxDecoration cardDecoration({Color color = RaColors.card, Color border = RaColo
 
 TextStyle displayStyle(double size, {Color color = RaColors.ink, FontWeight weight = FontWeight.w700}) =>
     TextStyle(fontFamily: display, fontSize: size, fontWeight: weight, color: color, height: 1.15, letterSpacing: -0.2);
+
+/// Small capitals label (eyebrows, "WATCHING", "FULL TIME", a day above a kick-off).
+/// Write the words in capitals or call .toUpperCase(); one tracking and weight everywhere.
+TextStyle capsLabel({Color color = RaColors.faint, double size = 11}) =>
+    TextStyle(fontFamily: body, fontSize: size, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: color);
 
 ThemeData buildTheme() {
   const scheme = ColorScheme.dark(

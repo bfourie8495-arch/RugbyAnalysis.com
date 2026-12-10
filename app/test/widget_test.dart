@@ -23,6 +23,7 @@ import 'package:rugby_analysis/services/feed_service.dart';
 import 'package:rugby_analysis/state/app_controller.dart';
 import 'package:rugby_analysis/widgets/share_card.dart';
 import 'package:rugby_analysis/widgets/match_tiles.dart';
+import 'package:rugby_analysis/widgets/chat_widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Serves the real feed copies in test/data instead of the website.
@@ -374,5 +375,17 @@ void main() {
     expect(find.byType(RoomScreen), findsOneWidget);
     expect(c.rooms.single.members, containsAll(['tom', 'me']));
     expect(find.text('You and Tom'), findsOneWidget);
+  });
+
+  testWidgets('Unpinning a match is a 44px tap target', (tester) async {
+    final c = await startApp(tester);
+    final f = c.matchday!.side(Gender.men).fixtures.first;
+    await tester.pumpWidget(AppScope(
+        controller: c,
+        child: MaterialApp(home: Scaffold(body: PinnedMatchCard(match: PinnedMatch.test(Gender.men, f), onClear: () {})))));
+    await tester.pumpAndSettle();
+    final size = tester.getSize(find.byTooltip('Unpin this match'));
+    expect(size.width, greaterThanOrEqualTo(44));
+    expect(size.height, greaterThanOrEqualTo(44));
   });
 }

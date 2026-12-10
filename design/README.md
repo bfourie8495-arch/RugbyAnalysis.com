@@ -1,6 +1,6 @@
 # RugbyAnalysis house rules
 
-`tokens.json` lists the brand colours and fonts. Nothing reads it yet; it is the one place to check a value.
+`tokens.json` lists the brand colours and fonts. The website reads these as CSS variables in `pipeline/redesign.css` (`--navy`, `--gold`, …); change a value in both places.
 The name is **RugbyAnalysis**, one word, everywhere.
 
 ## Charts and cards

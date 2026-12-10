@@ -128,12 +128,13 @@ class PinnedMatchCard extends StatelessWidget {
                   child: Text(['WATCHING', if (comp.isNotEmpty) comp.toUpperCase()].join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: RaColors.gold)),
+                      style: capsLabel(color: RaColors.gold)),
                 ),
                 if (onClear != null)
                   IconButton(
                     tooltip: 'Unpin this match',
-                    visualDensity: VisualDensity.compact,
+                    constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                    padding: EdgeInsets.zero,
                     onPressed: onClear,
                     icon: const Icon(Icons.close, size: 18, color: RaColors.faint),
                   ),
@@ -193,7 +194,7 @@ Future<void> showInvite(BuildContext context, Room room) => showModalBottomSheet
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 decoration: cardDecoration(color: RaColors.page),
                 child: Column(children: [
-                  const Text('ROOM CODE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.2, color: RaColors.faint)),
+                  Text('ROOM CODE', style: capsLabel()),
                   const SizedBox(height: 4),
                   SelectableText(spacedCode(room.id), style: displayStyle(24, color: RaColors.gold, weight: FontWeight.w800)),
                 ]),

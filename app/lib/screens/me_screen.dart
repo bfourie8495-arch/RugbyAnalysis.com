@@ -258,7 +258,7 @@ class MeScreen extends StatelessWidget {
     final text = headsUpText(weekend);
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: RaColors.ink, borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(color: RaColors.paper, borderRadius: BorderRadius.circular(18)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(
           width: 38,
@@ -269,9 +269,9 @@ class MeScreen extends StatelessWidget {
         const SizedBox(width: 11),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('RugbyAnalysis · Thursday evening', style: TextStyle(fontSize: 12, color: Color(0xFF4A5873), fontWeight: FontWeight.w700)),
+            const Text('RugbyAnalysis · Thursday evening', style: TextStyle(fontSize: 12, color: RaColors.paperMuted, fontWeight: FontWeight.w700)),
             Text(text.title, style: const TextStyle(fontWeight: FontWeight.w800, color: RaColors.onGold)),
-            Text(text.body, style: const TextStyle(fontSize: 13, color: Color(0xFF24324B))),
+            Text(text.body, style: const TextStyle(fontSize: 13, color: RaColors.onGold)),
           ]),
         ),
       ]),
