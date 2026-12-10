@@ -39,7 +39,7 @@
 }
 body{font-family:var(--body);font-size:var(--fs-base);line-height:1.55;letter-spacing:-.005em}
 /* numbers that line up in columns: tables and stacked score rows; everything else uses the fonts' own figures */
-table,.res .sc,.lt .sc,.pm .sc,.cr .sc,.final .sc,.fx1 .tm{font-variant-numeric:tabular-nums}
+table{font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--indigo)!important;outline-offset:2px!important}
 
 /* ---------- tile labels: tight-tracked uppercase, same family ---------- */
@@ -138,7 +138,7 @@ main>.grid2:nth-of-type(even){grid-template-columns:5fr 7fr}
 .msk .v{color:var(--ink)}
 
 /* scores, years, names */
-.res .sc,.lt .sc,.pm .sc,.cr .sc,.final .sc,.fx1 .tm{font:750 18px/1 var(--body);letter-spacing:-.02em}
+.res .sc,.lt .sc,.pm .sc,.cr .sc,.final .sc,.fx1 .tm{font:750 18px/1 var(--body);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .final .yr,.cr .yr{font:750 16px/1 var(--body);color:var(--ink);letter-spacing:-.01em}
 .fxday{font:700 var(--fs-sm)/1 var(--body);letter-spacing:0;text-transform:none;color:var(--ink);border-bottom-color:var(--line)}
 .nfc .nm,.tro .tn,.fwd h3{font-family:var(--body);font-weight:750;text-transform:none;letter-spacing:-.015em}
@@ -155,7 +155,7 @@ main>.grid2:nth-of-type(even){grid-template-columns:5fr 7fr}
 /* tables */
 .lg td,.h2h td{border-bottom-color:var(--grid)}
 .lg th,.h2h th{border-bottom-color:var(--line)}
-.lg td.pos,.rk .pos,.mli .r{font:600 var(--fs-sm)/1 var(--body);color:var(--muted)}
+.lg td.pos,.rk .pos,.mli .r{font:600 var(--fs-sm)/1 var(--body);font-variant-numeric:tabular-nums;color:var(--muted)}
 .lg tbody tr:hover td,.h2h tbody tr:hover td{background:color-mix(in oklab,var(--ink) 4%,transparent)}
 .lg td.pts{color:var(--ink)}
 
