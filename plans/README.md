@@ -15,23 +15,21 @@ the route written into the plan before they run.
 
 | # | Plan | Severity | REQUIRES-APPROVAL | TOUCHES-DS | Status | Commit |
 |---|---|---|---|---|---|---|
-| 001 | [One source for the base CSS](001-one-source-for-base-css.md) | high | yes: clubs head-to-head layout | `shared_style.css`, `build.py` | open | |
-| 002 | [Brand colours as tokens](002-brand-colour-tokens.md) | medium | no | `redesign.css :root` | open | |
-| 003 | [A type scale instead of 31 sizes](003-type-scale.md) | medium | yes: 12px or 13px floor | `redesign.css :root` | open | |
-| 004 | [Tabular numerals only where needed](004-tabular-numerals-scope.md) | medium | yes: scope it, or keep as a house rule | `shared_style.css` body | open | |
-| 005 | [Press feedback on buttons](005-press-feedback.md) | medium | no | `redesign.css` controls | open | |
-| 006 | [44px touch targets in the mobile header](006-mobile-touch-targets.md) | medium | yes: taller header, or invisible hit areas | `redesign.css` controls | open | |
-| 007 | [Legends and gridlines vs house rule 5](007-legends-and-gridlines.md) | high | yes: apply rule 5 to the site, or make an exception | `redesign.css` charts | open | |
-| 008 | [Lead KPI number tracking](008-lead-number-tracking.md) | low | no | — | open | |
+| 001 | [One source for the base CSS](001-one-source-for-base-css.md) | high | yes: clubs head-to-head layout | `shared_style.css`, `build.py` | done | e92f9a6 |
+| 002 | [Brand colours as tokens](002-brand-colour-tokens.md) | medium | no | `redesign.css :root` | done | 6abfcc9 |
+| 003 | [A type scale instead of 31 sizes](003-type-scale.md) | medium | yes: 12px or 13px floor | `redesign.css :root` | done (route B) | b08bd63 |
+| 004 | [Tabular numerals only where needed](004-tabular-numerals-scope.md) | medium | yes: scope it, or keep as a house rule | `shared_style.css` body | done (route A) | 6be90ff, fix 44109fd |
+| 005 | [Press feedback on buttons](005-press-feedback.md) | medium | no | `redesign.css` controls | done | 265204f |
+| 006 | [44px touch targets in the mobile header](006-mobile-touch-targets.md) | medium | yes: taller header, or invisible hit areas | `redesign.css` controls | done (route A) | cca1be4 |
+| 007 | [Legends and gridlines vs house rule 5](007-legends-and-gridlines.md) | high | yes: apply rule 5 to the site, or make an exception | `redesign.css` charts | part 1 done (gridlines); part 2 (legends) open | a2e41ba |
+| 008 | [Lead KPI number tracking](008-lead-number-tracking.md) | low | no | — | done | 7959a93 |
 
-Run one with `unslop execute plans/NNN-….md`. Each runs in its own git worktree and shows you the diff.
+Executed 10 Dec 2026 on branch `unslop-fixes`, one commit per plan (table above). `site/` is not rebuilt in these commits; the daily job rebuilds it. Run any new plan with `unslop execute plans/NNN-….md`. Each runs in its own git worktree and shows you the diff.
 
 ## Open decision without a plan
 
-- **House rule 3, "Titles state the finding … never the topic ('Head to head')".** The site's panel titles are
-  topics ("Record by decade", "Attack and defence", "Squad profile", "Set piece and discipline"). They sit above
-  interactive panels whose finding changes with the selected team. Decide whether rule 3 covers the website. If
-  it does, run `unslop plan titles: <panel>` per panel. If not, add a website exception to rule 3.
+- **House rule 3, "Titles state the finding … never the topic ('Head to head')".** Partly done already: on a team page the first three chart titles are written from the data ("2020s: 38% won, in line with 36% overall"). The other 11 panel titles are topics, including "Head to head", the example the rule names. (The first audit pass said all titles were topics; that was read from the source template before the page script rewrites them.) Decide whether rule 3 covers the rest; if it does, run `unslop plan titles: <panel>` per panel.
+- **Plan 007 part 2, legends.** Nine legends remain; each needs a direct-label design. Run `unslop plan legends: <panel>` per chart.
 
 ## Checked and found clean
 
@@ -67,9 +65,9 @@ finding, verified by reading the code. The app's contract is `app/CLAUDE.md` plu
 
 | # | Plan | Severity | REQUIRES-APPROVAL | TOUCHES-DS | Status | Commit |
 |---|---|---|---|---|---|---|
-| app-001 | [Colours only from RaColors](app-001-colours-only-from-racolors.md) | medium | no | `theme.dart`: 2 new roles | open | |
-| app-002 | [44px tap target for "Unpin this match"](app-002-unpin-tap-target.md) | low | no | — | open | |
-| app-003 | [Text styles in the theme](app-003-text-styles-in-theme.md) | low | yes: labels only, labels + sizes, or leave | `theme.dart` | open | |
+| app-001 | [Colours only from RaColors](app-001-colours-only-from-racolors.md) | medium | no | `theme.dart`: 2 new roles | done | 61c465e |
+| app-002 | [44px tap target for "Unpin this match"](app-002-unpin-tap-target.md) | low | no | — | done | 4c0d9f6 |
+| app-003 | [Text styles in the theme](app-003-text-styles-in-theme.md) | low | yes: labels only, labels + sizes, or leave | `theme.dart` | done (route A) | a9bbd1c |
 
 Run app plans with `flutter analyze` and `flutter test` after each, as `app/CLAUDE.md` requires.
 
