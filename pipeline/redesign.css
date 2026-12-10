@@ -52,8 +52,9 @@ table,.res .sc,.lt .sc,.pm .sc,.cr .sc,.final .sc,.fx1 .tm{font-variant-numeric:
 .brand{font:700 19px/1 var(--display);letter-spacing:-.01em;text-transform:none}
 .brand svg{width:30px;height:30px}
 .seg2,.gsw,.lgsw{border:1px solid var(--line);border-radius:var(--r-ctl);padding:3px;gap:2px;background:var(--card)}
-.seg2>*,.gsw button,.lgsw button{border-radius:9px;font:600 var(--fs-sm)/1 var(--body);padding:8px 13px;transition:background-color .2s,color .2s}
+.seg2>*,.gsw button,.lgsw button{border-radius:9px;font:600 var(--fs-sm)/1 var(--body);padding:8px 13px;transition:background-color .2s,color .2s,transform .12s var(--ease)}
 .seg2>[aria-pressed="true"],.seg2>[aria-current="page"],.gsw button[aria-pressed="true"],.lgsw button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.seg2>*:active,.gsw button:active,.lgsw button:active,.chip:active{transform:scale(.96)}
 @media (max-width:560px){
   .tb{flex-wrap:wrap;gap:8px 10px;padding-block:8px 10px}
   .modes{display:contents}
@@ -184,7 +185,7 @@ svg .axis{stroke:var(--line)}
 .roll .yr,.roll .yr img{border-radius:4px}
 
 footer{color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.nfc:hover,.trT:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.nfc:hover,.trT:hover,.seg2>*:active,.gsw button:active,.lgsw button:active,.chip:active{transform:none}}
 
 /* match stats: tiles that double as metric pickers */
 .legend i.ln.dash{background:repeating-linear-gradient(90deg,var(--loss) 0 5px,transparent 5px 8px)}
