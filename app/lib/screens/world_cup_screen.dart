@@ -75,7 +75,7 @@ class _WorldCupScreenState extends State<WorldCupScreen> {
     return [
       RaCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('FRI 1 OCT TO SAT 13 NOV 2027', style: TextStyle(color: RaColors.gold, fontWeight: FontWeight.w700, fontSize: 12, letterSpacing: 1.2)),
+          Text('FRI 1 OCT TO SAT 13 NOV 2027', style: capsLabel(color: RaColors.gold, size: 12)),
           const SizedBox(height: 6),
           Text('Rugby World Cup 2027', style: displayStyle(26, weight: FontWeight.w800)),
           const Text('Australia · 8 venues from Perth to Townsville', style: TextStyle(color: RaColors.muted)),
@@ -263,7 +263,7 @@ class _WorldCupScreenState extends State<WorldCupScreen> {
         ]),
       ),
       const SizedBox(height: 14),
-      const Text('SCENARIOS', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: RaColors.muted, letterSpacing: 1)),
+      Text('SCENARIOS', style: capsLabel(color: RaColors.muted)),
       const SizedBox(height: 8),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final s in sim.scenarios)
@@ -431,7 +431,7 @@ class _WorldCupScreenState extends State<WorldCupScreen> {
     return [
       RaCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('DATES TO BE ANNOUNCED', style: TextStyle(color: RaColors.gold, fontWeight: FontWeight.w700, fontSize: 12, letterSpacing: 1.2)),
+          Text('DATES TO BE ANNOUNCED', style: capsLabel(color: RaColors.gold, size: 12)),
           const SizedBox(height: 6),
           Text(w.name, style: displayStyle(24, weight: FontWeight.w800)),
           Text('${w.host} · ${w.teams} teams', style: const TextStyle(color: RaColors.muted)),

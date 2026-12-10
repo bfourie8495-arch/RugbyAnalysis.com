@@ -81,7 +81,7 @@ class KickOffBlock extends StatelessWidget {
     if (this.live case final lv?) {
       return Column(crossAxisAlignment: large ? CrossAxisAlignment.center : CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [
         Text(lv.state == LiveState.fullTime ? 'FULL TIME' : 'LIVE',
-            style: TextStyle(fontSize: large ? 12 : 11, fontWeight: FontWeight.w800, letterSpacing: 0.6, color: RaColors.gold)),
+            style: capsLabel(color: RaColors.gold, size: large ? 12 : 11)),
         const SizedBox(height: 3),
         LivePill(lv, large: large),
       ]);
@@ -98,7 +98,7 @@ class KickOffBlock extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(day.toUpperCase(),
-              style: TextStyle(fontSize: large ? 12 : 11, fontWeight: FontWeight.w800, letterSpacing: 0.6, color: today ? RaColors.gold : RaColors.muted)),
+              style: capsLabel(color: today ? RaColors.gold : RaColors.muted, size: large ? 12 : 11)),
           Text(k == null ? 'TBC' : clock(k), style: displayStyle(large ? 26 : 21, weight: FontWeight.w800)),
           if (note != null)
             Container(

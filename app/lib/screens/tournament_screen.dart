@@ -242,6 +242,6 @@ class _Label extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 3),
         child: Text(text.toUpperCase(),
-            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1, color: RaColors.gold)),
+            style: capsLabel(color: RaColors.gold)),
       );
 }

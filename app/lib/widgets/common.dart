@@ -120,8 +120,7 @@ class SectionTitle extends StatelessWidget {
               Container(width: 22, height: 3, decoration: BoxDecoration(color: RaColors.gold, borderRadius: BorderRadius.circular(2))),
               const SizedBox(width: 10),
               Text(eyebrow!.toUpperCase(),
-                  style: const TextStyle(
-                      fontFamily: display, fontWeight: FontWeight.w700, fontSize: 12, letterSpacing: 1.6, color: RaColors.gold)),
+                  style: capsLabel(color: RaColors.gold, size: 12)),
             ]),
           ),
         Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [

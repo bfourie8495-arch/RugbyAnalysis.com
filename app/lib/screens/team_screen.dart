@@ -46,7 +46,7 @@ class TeamScreen extends StatelessWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   if (n.nick.isNotEmpty && gender == Gender.men)
-                    Text(n.nick.toUpperCase(), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: n.onPrimary)),
+                    Text(n.nick.toUpperCase(), style: capsLabel(color: n.onPrimary)),
                   Text(team, style: displayStyle(26, color: n.onPrimary, weight: FontWeight.w800)),
                   Text(rank == null ? 'Unranked' : 'World No. $rank', style: TextStyle(color: n.onPrimary)),
                 ]),

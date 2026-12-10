@@ -42,6 +42,11 @@ BoxDecoration cardDecoration({Color color = RaColors.card, Color border = RaColo
 TextStyle displayStyle(double size, {Color color = RaColors.ink, FontWeight weight = FontWeight.w700}) =>
     TextStyle(fontFamily: display, fontSize: size, fontWeight: weight, color: color, height: 1.15, letterSpacing: -0.2);
 
+/// Small capitals label (eyebrows, "WATCHING", "FULL TIME", a day above a kick-off).
+/// Write the words in capitals or call .toUpperCase(); one tracking and weight everywhere.
+TextStyle capsLabel({Color color = RaColors.faint, double size = 11}) =>
+    TextStyle(fontFamily: body, fontSize: size, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: color);
+
 ThemeData buildTheme() {
   const scheme = ColorScheme.dark(
     primary: RaColors.gold,

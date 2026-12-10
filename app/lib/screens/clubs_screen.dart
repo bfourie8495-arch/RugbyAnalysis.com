@@ -146,7 +146,7 @@ class LeagueView extends StatelessWidget {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('${l.season} · ${l.where}'.toUpperCase(),
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: l.light)),
+              style: capsLabel(color: l.light)),
           const SizedBox(height: 4),
           Text(l.name, style: displayStyle(20, color: Colors.white)),
           // where it's at, in one sentence, before how it works

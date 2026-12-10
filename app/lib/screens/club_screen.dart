@@ -40,7 +40,7 @@ class ClubScreen extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   if (where.isNotEmpty)
                     Text(where.toUpperCase(),
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: club.onPrimary)),
+                        style: capsLabel(color: club.onPrimary)),
                   Text(club.name, style: displayStyle(24, color: club.onPrimary, weight: FontWeight.w800)),
                   if (pos != null && league != null)
                     Text('${ordinal(pos)} in the ${league.short}${league.tableSeason != league.season ? ' last season' : ''}',
