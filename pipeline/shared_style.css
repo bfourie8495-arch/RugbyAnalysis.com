@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:var(--fs-base);line-height:1.5;transition:background-color .45s ease;font-variant-numeric:tabular-nums}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:var(--fs-base);line-height:1.5;transition:background-color .45s ease}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
 @media (max-width:520px){.wrap{padding-inline:16px}}
 
