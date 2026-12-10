@@ -133,7 +133,8 @@ class PinnedMatchCard extends StatelessWidget {
                 if (onClear != null)
                   IconButton(
                     tooltip: 'Unpin this match',
-                    visualDensity: VisualDensity.compact,
+                    constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                    padding: EdgeInsets.zero,
                     onPressed: onClear,
                     icon: const Icon(Icons.close, size: 18, color: RaColors.faint),
                   ),
