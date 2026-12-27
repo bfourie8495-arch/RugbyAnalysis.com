@@ -55,10 +55,7 @@ class MatchdayScreen extends StatelessWidget {
 
   List<Widget> _loadingOrError(AppController c) => [
         const SizedBox(height: 80),
-        if (c.error == null)
-          const Center(child: CircularProgressIndicator(color: RaColors.gold))
-        else
-          EmptyNote('Nothing to show yet', c.error!),
+        FeedStatus(error: c.error, onRetry: c.refresh),
       ];
 
   List<Widget> _content(BuildContext context, AppController c) {
@@ -130,7 +127,7 @@ class MatchdayScreen extends StatelessWidget {
           ),
         if (!c.alerts.on && weekend.isNotEmpty) ...[
           const SizedBox(height: 10),
-          _AlertsCta(onTap: () async {
+          _AlertsCta(busy: c.turningOnAlerts, onTap: () async {
             final ok = await c.turnOnAlerts();
             if (!context.mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -210,7 +207,9 @@ class _Brand extends StatelessWidget {
 }
 
 class _AlertsCta extends StatelessWidget {
-  const _AlertsCta({required this.onTap});
+  const _AlertsCta({required this.onTap, required this.busy});
+
+  final bool busy; // waiting for the phone's permission
 
   final VoidCallback onTap;
 
@@ -221,13 +220,15 @@ class _AlertsCta extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: const Padding(
-          padding: EdgeInsets.all(16),
+        onTap: busy ? null : onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
           child: Row(children: [
-            Icon(Icons.notifications_active_outlined, color: RaColors.onGold),
-            SizedBox(width: 12),
-            Expanded(
+            busy
+                ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2, color: RaColors.onGold))
+                : const Icon(Icons.notifications_active_outlined, color: RaColors.onGold),
+            const SizedBox(width: 12),
+            const Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Get a ping before each weekend',
                     style: TextStyle(fontFamily: display, fontWeight: FontWeight.w700, color: RaColors.onGold, fontSize: 15)),

@@ -46,6 +46,7 @@ class AppController extends ChangeNotifier {
   MatchdayFeed? matchday;
   TournamentsFeed? tournaments;
   ClubsFeed? clubs; // loaded on its own, so a problem with it never hides the Tests
+  bool clubsFailed = false; // the last try at the clubs feed didn't work, and there's no saved copy
   bool loading = false;
   String? error;
   Gender gender = Gender.men;
@@ -183,6 +184,7 @@ class AppController extends ChangeNotifier {
   Future<void> refresh() async {
     loading = true;
     error = null;
+    clubsFailed = false;
     notifyListeners();
     try {
       final results = await Future.wait([source.load('matchday'), source.load('tournaments')]);
@@ -190,7 +192,7 @@ class AppController extends ChangeNotifier {
       tournaments = TournamentsFeed.fromJson(results[1]);
       _fedAt = DateTime.now();
     } catch (e) {
-      error = 'Couldn’t load the latest rugby. Check your connection and pull down to try again.';
+      error = 'Couldn’t load the latest rugby. Check your connection and try again.';
       debugPrint('Feeds: $e');
     }
     loading = false;
@@ -204,6 +206,7 @@ class AppController extends ChangeNotifier {
     try {
       clubs = ClubsFeed.fromJson(await source.load('clubs'));
     } catch (e) {
+      clubsFailed = true;
       debugPrint('Clubs feed: $e');
     }
     notifyListeners();
@@ -215,6 +218,24 @@ class AppController extends ChangeNotifier {
     clubFollows = {...clubFollows};
     if (!clubFollows.remove(id)) clubFollows.add(id);
     _changed();
+  }
+
+  /// Stops following a club. Returns the undo, which puts it back where it was in your list.
+  VoidCallback unfollowClub(String id) {
+    final at = clubFollows.toList().indexOf(id);
+    if (at < 0) return () {};
+    toggleClub(id);
+    return () {
+      clubFollows = _putBack(clubFollows, id, at);
+      _changed();
+    };
+  }
+
+  /// [items] with [item] at position [at] again (a Dart set keeps its order, unlike a Python one).
+  static Set<String> _putBack(Set<String> items, String item, int at) {
+    final list = [for (final x in items) if (x != item) x];
+    list.insert(at > list.length ? list.length : at, item);
+    return list.toSet();
   }
 
   void setGender(Gender g) {
@@ -277,6 +298,19 @@ class AppController extends ChangeNotifier {
     _changed();
   }
 
+  /// Stops following a team. Returns the undo, which puts it back in the same place: the first team
+  /// you follow is your team, so adding it to the end would quietly change that.
+  VoidCallback unfollow(Gender g, String team) {
+    final k = followKey(g, team);
+    final at = follows.toList().indexOf(k);
+    if (at < 0) return () {};
+    toggleFollow(g, team);
+    return () {
+      follows = _putBack(follows, k, at);
+      _changed();
+    };
+  }
+
   /// Teams you follow on one side, in the order you added them.
   List<String> followed(Gender g) => [for (final k in follows) if (k.startsWith('${g.key}|')) k.substring(2)];
 
@@ -285,26 +319,43 @@ class AppController extends ChangeNotifier {
     _changed();
   }
 
-  /// Turns alerts on: asks the phone first where that's possible.
-  Future<bool> turnOnAlerts() async {
+  Future<bool>? _turningOn;
+
+  /// Waiting for the phone's permission and alert token, so buttons can show it and ignore a second tap.
+  bool get turningOnAlerts => _turningOn != null;
+
+  /// Turns alerts on: asks the phone first where that's possible. False when the phone blocks them.
+  /// A second call while the first is waiting gets the same answer (like awaiting one asyncio task twice).
+  Future<bool> turnOnAlerts() {
+    if (_turningOn case final waiting?) return waiting;
+    final asking = _askForAlerts().whenComplete(() {
+      _turningOn = null;
+      notifyListeners();
+    });
+    _turningOn = asking;
+    notifyListeners();
+    return asking;
+  }
+
+  Future<bool> _askForAlerts() async {
     final ok = enableAlerts == null || await enableAlerts!();
     if (ok) setAlerts(alerts.copyWith(on: true));
     return ok;
   }
 
-  bool hasReminder(Gender g, Fixture f) => alerts.reminders.contains(reminderKey(g, f));
+  /// A reminder that will really arrive: with alerts off nothing is sent, so the match doesn't count as set.
+  bool hasReminder(Gender g, Fixture f) => alerts.on && alerts.reminders.contains(reminderKey(g, f));
 
-  /// Adds or removes a one-off kick-off reminder for one match. Returns true if added.
-  Future<bool> toggleReminder(Gender g, Fixture f) async {
+  /// Adds or removes a one-off kick-off reminder for one match. True if added, false if removed,
+  /// null if the phone blocks alerts (nothing is saved, so the app never promises a ping it can't send).
+  Future<bool?> toggleReminder(Gender g, Fixture f) async {
     final k = reminderKey(g, f);
-    final r = {...alerts.reminders};
-    if (r.remove(k)) {
-      setAlerts(alerts.copyWith(reminders: r));
+    if (hasReminder(g, f)) {
+      setAlerts(alerts.copyWith(reminders: {...alerts.reminders}..remove(k)));
       return false;
     }
-    r.add(k);
-    if (!alerts.on) await turnOnAlerts();
-    setAlerts(alerts.copyWith(reminders: r, kickoffMinutes: alerts.kickoffMinutes == 0 ? 60 : null));
+    if (!alerts.on && !await turnOnAlerts()) return null;
+    setAlerts(alerts.copyWith(reminders: {...alerts.reminders, k}, kickoffMinutes: alerts.kickoffMinutes == 0 ? 60 : null));
     return true;
   }
 

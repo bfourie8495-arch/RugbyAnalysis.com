@@ -279,6 +279,7 @@ class GenderSwitch extends StatelessWidget {
         foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? RaColors.onGold : RaColors.muted),
         side: const WidgetStatePropertyAll(BorderSide(color: RaColors.line2)),
         textStyle: const WidgetStatePropertyAll(TextStyle(fontWeight: FontWeight.w700, fontFamily: body)),
+        minimumSize: const WidgetStatePropertyAll(Size(0, tapSize)),
       ),
     );
   }
@@ -310,7 +311,7 @@ class GamesSwitch extends StatelessWidget {
           foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? RaColors.onGold : RaColors.muted),
           side: const WidgetStatePropertyAll(BorderSide(color: RaColors.line2)),
           textStyle: const WidgetStatePropertyAll(TextStyle(fontWeight: FontWeight.w700, fontFamily: body)),
-          minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
+          minimumSize: const WidgetStatePropertyAll(Size(0, tapSize)),
         ),
       ),
     );
@@ -335,6 +336,42 @@ class EmptyNote extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// While a tab has nothing to show: a spinner, or what went wrong and a button to try again.
+class FeedStatus extends StatelessWidget {
+  const FeedStatus({super.key, required this.error, required this.onRetry, this.title = 'Nothing to show yet'});
+
+  final String? error; // null: still loading
+  final VoidCallback onRetry;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    if (error == null) return const Center(child: CircularProgressIndicator(color: RaColors.gold));
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      EmptyNote(title, error!),
+      const SizedBox(height: 12),
+      FilledButton.icon(
+        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(tapSize)),
+        onPressed: onRetry,
+        icon: const Icon(Icons.refresh),
+        label: const Text('Try again', style: TextStyle(fontWeight: FontWeight.w700)),
+      ),
+    ]);
+  }
+}
+
+/// Says what was just removed, with an Undo for a few seconds.
+void showUndo(BuildContext context, String text, VoidCallback onUndo) {
+  ScaffoldMessenger.of(context)
+    ..removeCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      content: Text(text),
+      duration: const Duration(seconds: 6),
+      persist: false, // Flutter keeps a bar with a button up until it's tapped, unless told not to
+      action: SnackBarAction(label: 'Undo', onPressed: onUndo),
+    ));
 }
 
 Future<void> openLink(String url) async {

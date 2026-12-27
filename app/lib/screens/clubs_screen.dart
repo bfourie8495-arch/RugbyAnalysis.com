@@ -37,9 +37,11 @@ class _ClubsScreenState extends State<ClubsScreen> {
           if (feed == null)
             Padding(
               padding: const EdgeInsets.only(top: 60),
-              child: c.loading
-                  ? const Center(child: CircularProgressIndicator(color: RaColors.gold))
-                  : const EmptyNote('No club rugby yet', 'Couldn’t load the clubs. Pull down to try again.'),
+              child: FeedStatus(
+                title: 'No club rugby yet',
+                error: c.clubsFailed ? 'Couldn’t load the clubs. Check your connection and try again.' : null,
+                onRetry: c.refresh,
+              ),
             )
           else
             ..._content(context, c, feed),
@@ -59,7 +61,7 @@ class _ClubsScreenState extends State<ClubsScreen> {
       ],
       const SectionTitle('Competitions'),
       SizedBox(
-        height: 44,
+        height: tapSize,
         child: ListView(
           scrollDirection: Axis.horizontal,
           children: [

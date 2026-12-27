@@ -115,7 +115,7 @@ class MeetingRow extends StatelessWidget {
     return InkWell(
       onTap: () => openResult(context, gender, r),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 44),
+        constraints: const BoxConstraints(minHeight: tapSize),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           child: Row(children: [
@@ -661,8 +661,8 @@ class TournamentStatsSection extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: () => openResult(context, tournament.gender, r),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: tapSize),
             child: Row(children: [
               Expanded(child: Text('${r.home} v ${r.away}', style: const TextStyle(fontWeight: FontWeight.w600))),
               Text('${r.homeScore}–${r.awayScore}', style: displayStyle(15)),

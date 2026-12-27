@@ -143,7 +143,8 @@ class _ReminderButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reminded = AppScope.of(context).hasReminder(gender, fixture);
+    final c = AppScope.of(context);
+    final reminded = c.hasReminder(gender, fixture), busy = c.turningOnAlerts;
     return FilledButton.icon(
       style: FilledButton.styleFrom(
         backgroundColor: reminded ? RaColors.card : RaColors.gold,
@@ -151,14 +152,20 @@ class _ReminderButton extends StatelessWidget {
         minimumSize: const Size.fromHeight(50),
         side: reminded ? const BorderSide(color: RaColors.line2) : null,
       ),
-      onPressed: () async {
-        final added = await AppScope.read(context).toggleReminder(gender, fixture);
+      onPressed: busy ? null : () async {
+        final added = await c.toggleReminder(gender, fixture);
         if (!context.mounted) return;
-        final mins = AppScope.read(context).alerts.kickoffMinutes;
+        final before = c.alerts.kickoffMinutes == 15 ? '15 minutes' : 'an hour';
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(added ? 'Reminder set: we’ll ping you ${mins == 15 ? '15 minutes' : 'an hour'} before kick-off.' : 'Reminder removed.')));
+            content: Text(switch (added) {
+          true => 'Reminder set: we’ll ping you $before before kick-off.',
+          false => 'Reminder removed.',
+          null => 'No reminder set: alerts are blocked in your phone’s settings.',
+        })));
       },
-      icon: Icon(reminded ? Icons.notifications_active : Icons.notifications_none),
+      icon: busy
+          ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: RaColors.muted))
+          : Icon(reminded ? Icons.notifications_active : Icons.notifications_none),
       label: Text(reminded ? 'Reminder set · tap to remove' : 'Remind me before kick-off', style: const TextStyle(fontWeight: FontWeight.w700)),
     );
   }
