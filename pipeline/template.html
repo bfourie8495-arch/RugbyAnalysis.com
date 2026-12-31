@@ -18,6 +18,7 @@ __CSS__
         <div class="eyebrow" id="union"></div>
         <h1 id="teamName"></h1>
         <div class="sub" id="heroSub"></div>
+        <a class="ddl" id="ddLink" hidden></a>
       </div>
     </div>
     <div class="side">
@@ -113,6 +114,7 @@ __CSS__
 </main>
 
 <main class="wrap" id="overview" hidden>
+  <a class="ddl card" id="ddAll" href="/deep-dive/">The road to 2027: compare the top nine nations</a>
   <section class="kpis" id="ovKpis" aria-label="Headline numbers"></section>
 
   <div class="grid3">
@@ -854,6 +856,7 @@ function render(){
   const opp=state.scope==="all"||other||Wm?"":" against the top 10";
   {const win=era.from?` ${g.length} of them in the ${era.label.toLowerCase()} window.`:"",W2=Wm?"women's ":"";
    $("heroSub").textContent=all.length?teamIdea(t.name,g,all)+`${g.length<5||era.from?all.length.toLocaleString()+" ":"All "}${W2}Tests${opp}, going back to ${all[0].y}.${win}${!Wm&&(other||state.scope==="all")?" Opponents outside the top 10 count from 2000.":""}`:Wm?"No women's Tests for this nation in the dataset yet. Switch to Men to see their men's record.":"No Tests in this selection."}
+  {const dd=$("ddLink");dd.hidden=Wm||!DEEP.includes(t.id);if(!dd.hidden){dd.href="/deep-dive/"+t.id;dd.textContent="The road to 2027: "+t.name+" deep dive"}}
   renderKpis(g);renderDecades(g);renderPoints(g);renderYears(g);renderH2H(g);renderForm(all);renderSplits(g);renderFacts(g);renderMatchStats(g);renderPerf(g);renderSquad(g);
   {const seen=[...new Set(g.map(x=>x.opp))].sort((a,b)=>tname(a).localeCompare(tname(b)));if(state.opp>=0&&!seen.includes(state.opp))state.opp=-1;
    $("oppSel").innerHTML=`<option value="-1">All opponents</option>`+seen.map(i=>`<option value="${i}">${tname(i)}</option>`).join("");}
@@ -862,6 +865,8 @@ function render(){
 }
 
 // The one sentence to take away from a team page: the record, then how the last ten went.
+// The nine nations with a deep dive (build_deepdives.py)
+const DEEP=["france","ireland","new-zealand","south-africa","england","scotland","argentina","australia","wales"];
 function teamIdea(name,g,all){if(g.length<5)return "";const r=rec(g),t=all.slice(-10),q=rec(t),p=pct(r.w,r.p),p10=q.w*10/q.p*10;
   return `${name} have won ${p}% of ${r.p.toLocaleString()} Tests${t.length===10?`, and ${q.w} of their last 10${Math.abs(p10-p)>=15?(p10>p?": well above their usual":": well below their usual"):""}`:""}. `}
 function renderKpis(g){
