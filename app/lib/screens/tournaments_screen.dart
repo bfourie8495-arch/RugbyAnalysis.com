@@ -2,15 +2,20 @@ import 'package:flutter/material.dart';
 
 import '../models/feeds.dart';
 import '../models/format.dart';
+import '../models/rugby.dart';
 import '../state/app_controller.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/rugby_header.dart';
 import '../widgets/world_cup_strip.dart';
+import 'clubs_screen.dart';
+import 'sevens_screen.dart';
 import 'tournament_screen.dart';
 import 'world_cup_screen.dart';
 
 /// Every tournament we track for the chosen side, live ones first, with who
-/// leads and (where there's a simulation) the title favourites.
+/// leads and (where there's a simulation) the title favourites. With Club or Sevens
+/// chosen it shows [ClubsScreen] or [SevensTournaments] instead.
 class TournamentsScreen extends StatelessWidget {
   const TournamentsScreen({super.key});
 
@@ -34,6 +39,8 @@ class TournamentsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context);
+    if (c.rugby == Rugby.club) return const ClubsScreen();
+    if (c.rugby == Rugby.sevens) return const SevensTournaments();
     final t = c.tournaments;
     return RefreshIndicator(
       onRefresh: c.refresh,
@@ -41,14 +48,12 @@ class TournamentsScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          Text('Tournaments', style: displayStyle(22)),
+          const RugbyHeader(),
           const SizedBox(height: 12),
           if (t == null)
             Padding(padding: const EdgeInsets.only(top: 60), child: FeedStatus(error: c.error, onRetry: c.refresh))
           else ...[
             const WorldCupStrip(),
-            const SizedBox(height: 12),
-            GenderSwitch(value: c.gender, onChanged: c.setGender),
             const SectionTitle('Where things stand', eyebrow: 'Tournaments'),
             Container(
               decoration: cardDecoration(),

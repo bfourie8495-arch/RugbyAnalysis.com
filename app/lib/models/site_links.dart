@@ -38,6 +38,9 @@ String siteLeagueUrl(ClubLeague l, {String ref = 'app'}) =>
 /// A club's page on the club site, within its home competition: `...clubs?ref=app#urc/glasgow`.
 String siteClubUrl(ClubLeague home, String clubId, {String ref = 'app'}) => '${siteLeagueUrl(home, ref: ref)}/$clubId';
 
+/// The sevens page, on the men's or the women's side.
+String siteSevensUrl(Gender g, {String ref = 'app'}) => '$siteHome/sevens?ref=$ref#${g == Gender.women ? 'women' : 'men'}';
+
 /// What the Share button sends. Text only.
 /// - Before the game: the fixture, kick-off in the sender's time (with its zone, since the friend may be
 ///   somewhere else), the model's pick and a link to the head-to-head.

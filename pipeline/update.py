@@ -805,7 +805,9 @@ def update_sevens():
                 continue
             c = dict(zip(hdr, cells))
             a = c['Leg'].find('a')
-            title = a.get('title') if a else ''
+            # a leg whose page isn't written yet links to "2026 South Africa Sevens (page does not exist)": without
+            # this, the same leg was added a second time once its page appeared
+            title = re.sub(r'\s*\(page does not exist\)$', '', a.get('title') or '') if a else ''
             ym = re.search(r'([A-Z][a-z]{2})[a-z]*\s+(\d{4})\s*$', wiki_feed._txt(c['Dates']))
             if not title or not ym:
                 continue

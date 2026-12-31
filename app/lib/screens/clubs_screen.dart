@@ -8,8 +8,9 @@ import '../theme.dart';
 import '../widgets/club_tiles.dart';
 import '../widgets/common.dart';
 import '../widgets/match_tiles.dart' show TileList;
+import '../widgets/rugby_header.dart';
 
-/// The Clubs tab: your clubs and their next games, then one competition at a time (the same ten as the
+/// Tournaments with Club chosen: your clubs and their next games, then one competition at a time (the same ten as the
 /// website's clubs page) with its table, next fixtures and latest results.
 class ClubsScreen extends StatefulWidget {
   const ClubsScreen({super.key});
@@ -31,9 +32,7 @@ class _ClubsScreenState extends State<ClubsScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          Text('Clubs', style: displayStyle(22)),
-          const SizedBox(height: 4),
-          const Text('Ten competitions, from the URC to Japan’s League One.', style: TextStyle(color: RaColors.muted, fontSize: 13)),
+          const RugbyHeader(),
           if (feed == null)
             Padding(
               padding: const EdgeInsets.only(top: 60),
@@ -51,9 +50,13 @@ class _ClubsScreenState extends State<ClubsScreen> {
   }
 
   List<Widget> _content(BuildContext context, AppController c, ClubsFeed feed) {
-    final mine = [for (final id in c.clubFollows) if (feed.clubs.containsKey(id)) feed.club(id)];
-    final fallback = mine.isNotEmpty ? mine.first.league : 'URC';
-    final league = feed.league(_code ?? fallback) ?? feed.leagues.first;
+    // Only the men's or the women's competitions, as on the website.
+    final leagues = [for (final l in feed.leagues) if (l.gender == c.gender) l];
+    if (leagues.isEmpty) return const [SizedBox(height: 16), EmptyNote('No competitions yet', 'Pull down to try again.')];
+    bool here(String code) => leagues.any((l) => l.code == code);
+    final mine = [for (final id in c.clubFollows) if (feed.clubs[id] case final club? when here(club.league)) club];
+    final wanted = _code != null && here(_code!) ? _code! : mine.isNotEmpty ? mine.first.league : 'URC';
+    final league = leagues.firstWhere((l) => l.code == wanted, orElse: () => leagues.first);
     return [
       if (mine.isNotEmpty) ...[
         const SectionTitle('Your clubs', eyebrow: 'Following'),
@@ -65,7 +68,7 @@ class _ClubsScreenState extends State<ClubsScreen> {
         child: ListView(
           scrollDirection: Axis.horizontal,
           children: [
-            for (final l in feed.leagues)
+            for (final l in leagues)
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: ChoiceChip(

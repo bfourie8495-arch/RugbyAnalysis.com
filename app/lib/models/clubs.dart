@@ -178,6 +178,35 @@ class ClubsFeed {
   }
 }
 
+/// The next week of club rugby: each competition with a game in the seven days from the first one still to come,
+/// and those games, soonest first. Competitions keep the order given.
+List<(ClubLeague, List<ClubGame>)> nextClubGames(List<ClubLeague> leagues, {int days = 7}) {
+  final all = [for (final l in leagues) for (final g in l.fixtures) g.date]..sort();
+  if (all.isEmpty) return const [];
+  final until = _addDays(all.first, days - 1);
+  return [
+    for (final l in leagues)
+      if ([for (final g in l.fixtures) if (g.date.compareTo(until) <= 0) g] case final games when games.isNotEmpty) (l, games)
+  ];
+}
+
+/// The latest week of club rugby: each competition's results from the last seven days that had any, newest first.
+List<(ClubLeague, List<ClubGame>)> latestClubGames(List<ClubLeague> leagues, {int days = 7}) {
+  final all = [for (final l in leagues) for (final g in l.results) g.date]..sort();
+  if (all.isEmpty) return const [];
+  final from = _addDays(all.last, 1 - days);
+  return [
+    for (final l in leagues)
+      if ([for (final g in l.results) if (g.date.compareTo(from) >= 0) g] case final games when games.isNotEmpty) (l, games)
+  ];
+}
+
+/// 'yyyy-mm-dd' moved by [days]. In UTC, so a clock change can't lose a day.
+String _addDays(String ymd, int days) {
+  final d = DateTime.tryParse('${ymd}T00:00:00Z');
+  return d == null ? ymd : d.add(Duration(days: days)).toIso8601String().substring(0, 10);
+}
+
 const _clubWords = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 String _cw(int n) => n >= 0 && n < _clubWords.length ? _clubWords[n] : '$n';
 

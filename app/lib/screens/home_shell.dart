@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../state/app_controller.dart';
 import 'chat_screen.dart';
-import 'clubs_screen.dart';
 import 'matchday_screen.dart';
 import 'me_screen.dart';
 import 'tournaments_screen.dart';
 
-/// The five tabs. IndexedStack keeps each tab's scroll position when you switch.
+/// The four tabs. IndexedStack keeps each tab's scroll position when you switch. Clubs and sevens have no
+/// tab of their own: the International / Club / Sevens switch on Matchday and Tournaments shows them.
 /// The World Cup lives at the top of Tournaments (and on Matchday's strip).
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -26,7 +26,6 @@ class _HomeShellState extends State<HomeShell> {
           child: IndexedStack(index: tab, children: const [
             MatchdayScreen(),
             TournamentsScreen(),
-            ClubsScreen(),
             ChatScreen(),
             MeScreen(),
           ]),
@@ -37,7 +36,6 @@ class _HomeShellState extends State<HomeShell> {
           destinations: [
             const NavigationDestination(icon: Icon(Icons.calendar_month_outlined), selectedIcon: Icon(Icons.calendar_month), label: 'Matchday'),
             const NavigationDestination(icon: Icon(Icons.table_chart_outlined), selectedIcon: Icon(Icons.table_chart), label: 'Tournaments'),
-            const NavigationDestination(icon: Icon(Icons.shield_outlined), selectedIcon: Icon(Icons.shield), label: 'Clubs'),
             NavigationDestination(
               icon: Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: const Icon(Icons.forum_outlined)),
               selectedIcon: Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: const Icon(Icons.forum)),
