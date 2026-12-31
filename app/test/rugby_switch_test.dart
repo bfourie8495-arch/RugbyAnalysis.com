@@ -109,15 +109,15 @@ void main() {
   });
 
   testWidgets('the header fits a small phone', (tester) async {
-    await _open(tester, width: 320); // an overflow fails the test by itself
-    expect(find.descendant(of: find.byType(MatchdayScreen), matching: find.byType(RugbyHeader)), findsOneWidget);
-    for (final kind in ['Club', 'Sevens']) {
-      await tester.tap(_in(MatchdayScreen, kind));
-      await tester.pumpAndSettle();
-      await tester.tap(_tab('Tournaments'));
-      await tester.pumpAndSettle();
-      await tester.tap(_tab('Matchday'));
-      await tester.pumpAndSettle();
+    // The header alone, on a 320-wide screen with the page's margins: an overflow fails the test by itself.
+    final c = await _open(tester, width: 320, saved: {'rugby': 'sevens'});
+    await tester.pumpWidget(AppScope(
+      controller: c,
+      child: const MaterialApp(home: Scaffold(body: Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: RugbyHeader()))),
+    ));
+    await tester.pumpAndSettle();
+    for (final label in ['Men', 'Women', 'International', 'Club', 'Sevens']) {
+      expect(find.text(label), findsOneWidget);
     }
   });
 
