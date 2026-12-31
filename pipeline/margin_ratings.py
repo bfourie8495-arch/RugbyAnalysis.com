@@ -9,7 +9,9 @@ been, allowing for who they played and where?
 - A win by more than CAP points counts as CAP: how far a side ran up the score says little about the next close Test.
 - RIDGE pulls a side with very few Tests slightly towards the average. Keep it light: at 1.5 it rated Georgia level
   with Australia, because Georgia mostly play weaker sides.
-- A side can be better or worse by the tournament than its record says, in every match at once. FORM is that shift.
+- A side can be better or worse than its record for a whole tournament at once. Over 5,292 pairs of Tests by the same
+  side within 50 days since 1987, results leaned the same way by about 4 points a match (90% range 3.2 to 4.4). FORM is
+  that shift. With SPREAD it gives the total scatter fitted to past Tests: 9.6 the day before, 10.6 a year or so out.
 
 Settings were chosen by predicting 1,200 Tests between World Cup sides (2014 to 2026) from what was known beforehand:
 
@@ -19,6 +21,11 @@ Settings were chosen by predicting 1,200 Tests between World Cup sides (2014 to 
 
 The gain is about four times its standard error over all 1,200, and 2.5 times over the 524 between the top nine. Windows
 of four to six years and half-lives of one to two all did about as well, so the exact settings matter little.
+
+Further back, with nothing refitted, both known 300 days before (average squared error, ranking points v these ratings):
+1987 to 2013, 0.180 v 0.167, winners picked 72.9% v 75.7%. Before 1987 ranking points do better (0.216 v 0.227): sides
+played a handful of Tests a year, too few for four years of scores to say much. Replaying the ten World Cups from the
+eve of each, the winner was given a 33% chance on average, against 28% from ranking points.
 The match picks elsewhere in the app and on the site still use ranking points (insights.chance).
 """
 import statistics
@@ -26,8 +33,8 @@ import numpy as np
 import pandas as pd
 
 YEARS, HALF_LIFE, CAP, RIDGE = 4, 365, 25, .1
-SPREAD = 9.6  # turns a gap in rating points into a win chance; fitted the day before each Test
-FORM = 3.2  # points a side moves in 300 days: what takes the fitted spread from 9.6 the day before to 10.6 that far ahead
+SPREAD = 8.5  # the scatter of one match, in rating points
+FORM_NOW, FORM_FAR = 3.2, 4.5  # how far a side runs above or below its rating in every match: at kick-off, and 300 days out
 _N = statistics.NormalDist()
 
 
@@ -47,9 +54,9 @@ def margin_ratings(res, end, teams):
 
 
 def drift(today, start):
-    """How far a side's rating may have moved by `start`, in points (nothing once the tournament is under way)."""
+    """How far a side may run above or below its rating for the whole of a tournament that starts on `start`."""
     days = (pd.Timestamp(start) - pd.Timestamp(today)).days
-    return FORM * min(1, max(0, days) / 300) ** .5
+    return FORM_NOW + (FORM_FAR - FORM_NOW) * min(1, max(0, days) / 300)
 
 
 def chance(gap):
