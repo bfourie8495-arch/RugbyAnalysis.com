@@ -38,7 +38,8 @@ def of(r, join=' from '):
 
 
 def pc(a, b=None):
-    return '%d%%' % round(100 * a / b if b else a)
+    v = 100 * a / b if b else a
+    return 'over 99%' if 99.5 <= v < 100 else '%d%%' % round(v)
 
 
 def big(v):
@@ -80,12 +81,14 @@ def words(D):
     # ---- Ireland
     t = 'Ireland'; s = S[t]
     f[t] = dict(h1=f'{WORD[s["wc"].count("Q")].capitalize()} quarter-finals. <em>{WORD[s["wc"].count("Q")].capitalize()} defeats.</em>',
-        lede=f'Ireland have never won a World Cup knockout match. The model still makes them narrow favourites for 2027, at {sim(t)["win"]:.0f}%, and the draw helps.',
+        lede=f'Ireland have never won a World Cup knockout match. Our model has them in the 2027 final more often than anyone, {sim(t)["reach"]["Final"]:.0f}% of the time, because the draw is kind. It has them winning it {sim(t)["win"]:.0f}% of the time, behind South Africa, New Zealand and France.',
         cards=[('The draw', 'The kindest route of any contender', f'Win Pool D and the likeliest quarter-final is Argentina ({pc(qf(t)["opps"][0][1])}). Ireland would be {pc(qf(t)["win"])} to win it. South Africa’s figure for the same stage is {pc(qf("South Africa")["win"])}.'),
-               ('The catch', 'Finish second and it is France', f'If Scotland top the pool, Ireland meet France in the round of 16 in {pc(sim(t)["second"]["R16"]["opps"][0][1])} of our runs. That happens about {round(sim(t)["second_p"] / 10) } times in ten.'),
+               ('The catch', 'Finish second and it is France', f'If Scotland top the pool, Ireland meet France in the round of 16 in {pc(sim(t)["second"]["R16"]["opps"][0][1])} of our runs. That happens about one time in {round(100 / sim(t)["second_p"])}.'),
                ('Strength', 'The best side in a tight finish', f'They have won {of(s["close"], " of ")} Tests decided by seven points or fewer since July 2022, the best record of the nine.'),
                ('Worry', 'An old side by the final', f'{WORD[len(s["old"])].capitalize()} of {s["regulars"]} regulars will be 33 or older on 13 November 2027. Only South Africa have more.'),
                ('Hidden', 'New Zealand have had their number since 2023', f'Ireland won the 2022 series in New Zealand. They have lost all {WORD[R["Ireland|New Zealand"]["run"]]} meetings since, starting with the 2023 quarter-final.')])
+
+    assert max(N9, key=lambda o: sim(o)['reach']['Final']) == 'Ireland' and sorted(N9, key=lambda o: -sim(o)['win'])[3] == 'Ireland'
 
     # ---- France
     t = 'France'; s = S[t]; H, A = s['venue']['H'], s['venue']['A']
@@ -127,7 +130,7 @@ def words(D):
     # ---- Australia
     t = 'Australia'; s = S[t]; k = [s['h2h'][o] for o in ('New Zealand', 'Ireland', 'France')]
     f[t] = dict(h1='The World Cup hosts <em>keep losing at home</em>',
-        lede=f'Australia have won {of(s["venue"]["H"], " of ")} home Tests against the top nine since July 2022. The model expected {s["venue"]["H"]["e"]:.0f}. It gives them about a one in {round(100 / sim(t)["win"])} chance of winning the tournament.',
+        lede=f'Australia have won {of(s["venue"]["H"], " of ")} home Tests against the top nine since July 2022. The model expected {s["venue"]["H"]["e"]:.0f}. It gives them a {big(sim(t)["win"])} chance of winning the tournament.',
         cards=[('Worry', 'Three sides they have not beaten since 2022', f'They are {h(sum(x["w"] for x in k))} from {sum(x["n"] for x in k)} against New Zealand, Ireland and France since July 2022. New Zealand are in their pool, and Australia have not beaten them since November 2020.'),
                ('Strength', 'Youth on their side', f'{WORD[len(s["old"])].capitalize()} of {s["regulars"]} regulars will be 33 or older by the final. South Africa have {len(S["South Africa"]["old"])}.'),
                ('Hope', 'They can beat the Springboks', f'{WORD[int(s["h2h"]["South Africa"]["w"])].capitalize()} wins from {WORD[s["h2h"]["South Africa"]["n"]]} since July 2022, more than the model expected, and the latest was 42–38 in Perth in September 2026.'),
@@ -274,7 +277,7 @@ NOTES = """<details><summary>How these numbers are worked out</summary><ul>
 <li>“Since July 2022” starts with that month’s tours. A draw counts as half a win.</li>
 <li>Expected wins add up the chance our model gave a side before each Test, from ranking points and home advantage. More wins than expected means they beat their ranking.</li>
 <li>Points better than an average leading side: every score that year between the top nine and Italy, allowing for the opponent and the venue. South Africa played no Tests in 2020.</li>
-<li>World Cup chances: 20,000 plays of the 2027 tournament using World Rugby’s ranking points on 31 December 2026, with Australia at home. They are estimates, not betting advice.</li>
+<li>World Cup chances: 20,000 plays of the 2027 tournament. Each side is rated on its scores over the last four years, with recent Tests counting more and the opponent and venue allowed for, and Australia get home advantage. We tested this on 1,200 past Tests and it beat ranking points, which our match picks use. It knows nothing about injuries or squads. These are estimates, not betting advice.</li>
 <li>Regulars are players in at least 40% of a side’s matchday squads since June 2026, and ages are on the day of the final, 13 November 2027.</li>
 <li>Kicking counts cover the Tests we hold full match statistics for, about half of those since July 2022.</li></ul></details>"""
 
@@ -307,7 +310,7 @@ def nation_page(D, W, t):
     line = f'{WORD[wins].capitalize()} World Cup{"" if wins == 1 else "s"} from {WORD[fin]} final{"" if fin == 1 else "s"}' if wins else (f'{WORD[fin].capitalize()} finals, <em>no title yet</em>' if fin else f'{WORD[c.count("S")].capitalize()} semi-final{"" if c.count("S") == 1 else "s"}, <em>no final yet</em>' if 'S' in c else 'Never past <em>the quarter-final</em>')
     H.append(f'<h2>{line}</h2><p>How far they got each time.</p><div class="cups">' + ''.join(f'<div class="{x if x != "-" else "N"}"><small>{y}</small><b>{STAGE[x]}</b></div>' for y, x in zip(CUPS, c)) + '</div>')
     # 2027
-    pool = [x for x in D['pools'][sm['pool']] if x != t]; top = sm['top']
+    pool = [x.replace('United States', 'the United States') for x in D['pools'][sm['pool']] if x != t]; top = sm['top']
     H.append(f'<h2>2027: <em>{big(sm["reach"]["QF"])} to make the quarter-finals</em></h2><p>Pool {sm["pool"]}, with {", ".join(pool[:-1])} and {pool[-1]}. They top it {pc(sm["pooltop"])} of the time in our 20,000 plays of the tournament. If they do, the likeliest quarter-final is {top["QF"]["opps"][0][0]} ({pc(top["QF"]["opps"][0][1])}), and they are {pc(top["QF"]["win"])} to win whichever quarter-final they get.</p><div class="panel road">' + ''.join(f'<div><span>{lab}</span><u><i style="width:{sm["reach"][key] if key != "win" else sm["win"]}%"></i></u><b>{big(sm["reach"][key] if key != "win" else sm["win"])}</b></div>' for lab, key in (('Quarter-final', 'QF'), ('Semi-final', 'SF'), ('Final', 'Final'), ('Winners', 'win'))) + '</div>')
     # age
     old = s['old']
@@ -411,10 +414,12 @@ COMPARE_CSS = """
 
 
 def compare_page(D, W):
-    S = D['teams']; k = D['kick']; ire = S['Ireland']['sim']['win']
+    S = D['teams']; k = D['kick']
     data = dict(m=measures(D), t={slug(t): dict(n=t, s3={'South Africa': 'S Africa', 'New Zealand': 'NZ'}.get(t, t), c=LOOK[t][4], s=S[t]['strength'], h={slug(o): dict(w=of(g, ' of '), e=g['e'], g=[[day(x[0]), x[1], x[2]] for x in g['games']]) for o, g in S[t]['h2h'].items()}) for t in N9})
-    h1 = 'Ireland are narrow favourites for 2027. <em>They have never won a World Cup knockout match.</em>'
-    lede = f'Our model gives Ireland {ire:.0f}%, New Zealand {S["New Zealand"]["sim"]["win"]:.0f}%, France {S["France"]["sim"]["win"]:.0f}% and South Africa {S["South Africa"]["sim"]["win"]:.0f}%. Here are the top nine sides on the same measures. Pick any two.'
+    fav = sorted(N9, key=lambda t: -S[t]['sim']['win'])[:4]; w = {t: S[t]['sim']['win'] for t in fav}
+    assert max(w.values()) < 25 and min(w.values()) > 15  # the headline below
+    h1 = 'Four sides could win the 2027 World Cup. <em>None has better than a one-in-four chance.</em>'
+    lede = 'Our model gives ' + ', '.join(f'{t} {w[t]:.0f}%' for t in fav[:3]) + f' and {fav[3]} {w[fav[3]]:.0f}%. So whichever side you pick, somebody else probably wins. Here are the top nine on the same measures. Compare any two.'
     return ''.join([head('Compare rugby’s top nine before the 2027 World Cup | RugbyAnalysis', plain(lede), '/deep-dive/', 'compare').replace('</style>', COMPARE_CSS + '</style>'),
         '<body style="--hb:#10213A;--ht:#F4EFE4;--hh:#C9A24B;--stripe:#C9A24B">', bar(False),
         f'<div class="hero"><div class="st"></div><div class="in"><div class="who">The road to 2027: nine deep dives</div><h1>{h1}</h1><p>{lede}</p></div></div><main>',
