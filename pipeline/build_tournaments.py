@@ -11,6 +11,7 @@ yellow warning instead of stopping the rest of the site build."""
 import json, os, re, datetime, collections, random, statistics
 from zoneinfo import ZoneInfo
 import pandas as pd
+import margin_ratings
 
 OUT = os.path.join('..', 'site', 'app', 'tournaments.json')
 TODAY = datetime.date.today().isoformat()
@@ -392,9 +393,10 @@ def win_p_home(h, a, pts):
     return 1 / (1 + 10 ** (-(pts.get(h, 50) + 3 - pts.get(a, 50)) / 10 * 0.6))
 
 
-def win_p(a, b, pts):
-    adv = 3 if a == RWC['host'] else -3 if b == RWC['host'] else 0
-    return 1 / (1 + 10 ** (-(pts.get(a, 50) + adv - pts.get(b, 50)) / 10 * 0.6))
+def win_p(a, b, rate):
+    """The chance a beats b: `rate` is (each side's rating in points, home advantage), from margin_ratings."""
+    r, home = rate
+    return margin_ratings.chance(r[a] - r[b] + (home if a == RWC['host'] else -home if b == RWC['host'] else 0))
 
 
 def third_slots(pools):
@@ -412,29 +414,33 @@ def third_slots(pools):
     return fit(0, pools) or {s[0]: p for s, p in zip(THIRD_SLOTS, pools)}
 
 
-def simulate_rwc(rwc, pts, ranks, known, known_ko):
+def simulate_rwc(rwc, rate, ranks, known, known_ko):
     rng = random.Random(SEED)
     N = statistics.NormalDist()
     pools = {p['p']: [r['t'] for r in p['rows']] for p in rwc['pools']}
     team_pool = {t: p for p, ts in pools.items() for t in ts}
     fixtures = [(m['h'], m['a'], team_pool[m['h']]) for m in rwc['matches']]
     ko = {k['id']: k for k in rwc['knockouts']}
+    base, home = {t: rate[0].get(t, -30) for t in team_pool}, rate[1]
+    move = margin_ratings.drift(TODAY, rwc['start'])
+    now = {}  # each side's rating in this play of the tournament
 
     def score(a, b):
         r = known.get((a, b))
         if r: return r
-        return sim_score(rng, win_p(a, b, pts))
+        return sim_score(rng, win_p(a, b, (now, home)))
 
     def pick(a, b):  # knockouts: the model's win chance decides it (extra time and kicks included)
         r = known_ko.get((a, b))
         if r: return a if r[0] > r[1] else b
-        return a if rng.random() < win_p(a, b, pts) else b
+        return a if rng.random() < win_p(a, b, (now, home)) else b
 
     count = {t: collections.Counter() for t in team_pool}
     scen = {t: collections.defaultdict(lambda: {'n': 0, 'slot': collections.Counter(), 'stage': {s: collections.Counter() for s, _ in STAGES},
                                                 'won': collections.Counter(), 'title': 0}) for t in team_pool}
     champs = collections.Counter()
     for _ in range(SIMS):
+        now.update({t: base[t] + rng.gauss(0, move) for t in base})
         T = {t: [0, 0, 0, 0] for t in team_pool}  # points, points difference, points for, tries
         h2h = {}
         for a, b, _p in fixtures:
@@ -512,8 +518,8 @@ def simulate_rwc(rwc, pts, ranks, known, known_ko):
         out[t] = {'pool': p, 'finish': {k: pct(c[k], SIMS) for k in ('1', '2', '3', 'out')},
                   'reach': {s: pct(c['reach_' + s], SIMS) for s, _ in STAGES}, 'win': pct(c['win'], SIMS), 'scen': sc_out}
     fav = [[t, pct(n, SIMS)] for t, n in champs.most_common()]
-    return {'n': SIMS, 'teams': out, 'title': fav, 'ranksAsOf': TODAY,
-            'about': 'We play the whole World Cup %s times using the model behind every pick in the app: each team’s chance of winning a match comes from its World Rugby ranking points, with Australia at home. Scores are drawn from how Tests between ranked teams have gone since 2023, to settle bonus points and points difference. Results replace the simulation as they come in.' % '{:,}'.format(SIMS)}
+    return {'n': SIMS, 'teams': out, 'title': fav, 'ranksAsOf': TODAY, 'method': 'margins',
+            'about': 'We play the whole World Cup %s times. Each team is rated on its scores over the last four years, with recent Tests counting more and the opponent and venue allowed for, and Australia get home advantage. That is steadier than ranking points, which our match picks use, so the two can disagree. Results replace the simulation as they come in.' % '{:,}'.format(SIMS)}
 
 
 HISTORY = 'sim_history.json'
@@ -564,7 +570,9 @@ def main():
         th, ta = (r.home_tries if not pd.isna(r.home_tries) else round(r.home_score / 6.8)), (r.away_tries if not pd.isna(r.away_tries) else round(r.away_score / 6.8))
         kn[(r.home_team, r.away_team)] = (int(r.home_score), int(r.away_score), int(th), int(ta))
         kn.setdefault((r.away_team, r.home_team), (int(r.away_score), int(r.home_score), int(ta), int(th)))
-    rwc['sim'] = simulate_rwc(rwc, rank_pts, ranks, known, known_ko)
+    sides = set(ranks) | {r['t'] for p in rwc['pools'] for r in p['rows']}
+    rate = margin_ratings.margin_ratings(RES[RES.g == 'm'], TODAY, sides)
+    rwc['sim'] = simulate_rwc(rwc, rate, ranks, known, known_ko)
     # which tournaments each nation is in, and where it sits
     teams = {'m': collections.defaultdict(list), 'w': collections.defaultdict(list)}
     for c in comps:

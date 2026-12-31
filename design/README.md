@@ -26,6 +26,8 @@ Fonts: Poppins for headings and numbers, Figtree for body text, on the website, 
 Lead with World Rugby's official rankings in posts, reels and on the site. RugbyAnalysis's own ratings
 (the replay behind the model's chances) appear only to explain a pick, and are always labelled as ours.
 Decided 11 Nov 2026.
+**One exception (31 Dec 2026):** the World Cup simulation rates sides on four years of scores (`pipeline/margin_ratings.py`),
+because that predicts better months ahead. Match picks still use ranking points, so say which one a number comes from.
 
 ## Readable by everyone (checked 11 Nov 2026)
 
