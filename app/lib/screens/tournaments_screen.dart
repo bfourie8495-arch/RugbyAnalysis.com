@@ -35,48 +35,52 @@ class TournamentsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = AppScope.of(context);
     final t = c.tournaments;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-      children: [
-        Text('Tournaments', style: displayStyle(22)),
-        const SizedBox(height: 12),
-        if (t == null)
-          const Padding(padding: EdgeInsets.only(top: 60), child: Center(child: CircularProgressIndicator(color: RaColors.gold)))
-        else ...[
-          const WorldCupStrip(),
+    return RefreshIndicator(
+      onRefresh: c.refresh,
+      color: RaColors.gold,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        children: [
+          Text('Tournaments', style: displayStyle(22)),
           const SizedBox(height: 12),
-          GenderSwitch(value: c.gender, onChanged: c.setGender),
-          const SectionTitle('Where things stand', eyebrow: 'Tournaments'),
-          Container(
-            decoration: cardDecoration(),
-            clipBehavior: Clip.antiAlias,
-            child: Material(
-              color: Colors.transparent,
-              child: Column(children: [
-                _row(
-                  context,
-                  title: c.gender == Gender.men ? 'Rugby World Cup 2027' : 'Women’s Rugby World Cup 2029',
-                  sub: c.gender == Gender.men
-                      ? 'Australia · starts in ${daysUntil(t.worldCup.firstKickOff)} days · 6 pools of 4'
-                      : 'Australia · ${t.womensWorldCup.qualified.length} of ${t.womensWorldCup.teams} teams qualified',
-                  status: 'Next',
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => WorldCupScreen(initialGender: c.gender))),
-                ),
-                for (final x in t.forGender(c.gender))
+          if (t == null)
+            Padding(padding: const EdgeInsets.only(top: 60), child: FeedStatus(error: c.error, onRetry: c.refresh))
+          else ...[
+            const WorldCupStrip(),
+            const SizedBox(height: 12),
+            GenderSwitch(value: c.gender, onChanged: c.setGender),
+            const SectionTitle('Where things stand', eyebrow: 'Tournaments'),
+            Container(
+              decoration: cardDecoration(),
+              clipBehavior: Clip.antiAlias,
+              child: Material(
+                color: Colors.transparent,
+                child: Column(children: [
                   _row(
                     context,
-                    title: x.title,
-                    sub: summary(x),
-                    status: statusLabel(x.status),
-                    live: x.status == TournamentStatus.live,
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => TournamentScreen(id: x.id))),
+                    title: c.gender == Gender.men ? 'Rugby World Cup 2027' : 'Women’s Rugby World Cup 2029',
+                    sub: c.gender == Gender.men
+                        ? 'Australia · starts in ${daysUntil(t.worldCup.firstKickOff)} days · 6 pools of 4'
+                        : 'Australia · ${t.womensWorldCup.qualified.length} of ${t.womensWorldCup.teams} teams qualified',
+                    status: 'Next',
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => WorldCupScreen(initialGender: c.gender))),
                   ),
-              ]),
+                  for (final x in t.forGender(c.gender))
+                    _row(
+                      context,
+                      title: x.title,
+                      sub: summary(x),
+                      status: statusLabel(x.status),
+                      live: x.status == TournamentStatus.live,
+                      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => TournamentScreen(id: x.id))),
+                    ),
+                ]),
+              ),
             ),
-          ),
-          const FooterLinks(),
+            const FooterLinks(),
+          ],
         ],
-      ],
+      ),
     );
   }
 

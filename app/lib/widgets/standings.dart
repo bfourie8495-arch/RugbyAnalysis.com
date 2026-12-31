@@ -39,7 +39,7 @@ class StandingsTable extends StatelessWidget {
           child: InkWell(
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => TeamScreen(gender: gender, team: r.team))),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 46),
+              constraints: const BoxConstraints(minHeight: tapSize),
               padding: const EdgeInsets.symmetric(horizontal: 10),
               decoration: const BoxDecoration(border: Border(top: BorderSide(color: RaColors.line))),
               child: Row(children: [

@@ -63,7 +63,7 @@ class ClubGameTile extends StatelessWidget {
       return InkWell(
         onTap: id == focus ? null : () => openClub(context, id),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 30),
+          constraints: const BoxConstraints(minHeight: tapSize),
           child: Row(children: [
             ClubBadge(club, size: 24),
             const SizedBox(width: 10),
@@ -83,10 +83,10 @@ class ClubGameTile extends StatelessWidget {
     final note = clubGameNote(feed, g, showComp: showComp);
     final res = focus == null ? '' : g.resultFor(focus!);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.fromLTRB(14, 2, 14, 8), // the rows are tall enough to tap, so little padding
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Column(children: [row(g.home, g.homeScore, g.awayScore), const SizedBox(height: 4), row(g.away, g.awayScore, g.homeScore)])),
+        Row(children: [
+          Expanded(child: Column(children: [row(g.home, g.homeScore, g.awayScore), row(g.away, g.awayScore, g.homeScore)])),
           const SizedBox(width: 12),
           if (g.played)
             SizedBox(
@@ -100,7 +100,6 @@ class ClubGameTile extends StatelessWidget {
             KickOffBlock(fixture: Fixture(date: g.date, home: g.home, away: g.away, kickOff: g.kickOff)),
         ]),
         if (note.isNotEmpty) ...[
-          const SizedBox(height: 6),
           Text(note, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: RaColors.muted)),
         ],
       ]),
@@ -159,7 +158,7 @@ class ClubTable extends StatelessWidget {
           child: InkWell(
             onTap: r.club == highlight ? null : () => openClub(context, r.club),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 44),
+              constraints: const BoxConstraints(minHeight: tapSize),
               padding: const EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(
                 border: Border(

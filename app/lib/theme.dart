@@ -33,6 +33,10 @@ class RaColors {
 const display = 'Poppins'; // titles, scores, big numbers
 const body = 'Figtree'; // everything else
 
+/// The smallest height of anything you can tap: Android's guideline (48dp, about 9mm). Buttons and chips
+/// pad themselves out to it; rows built from an InkWell need it set.
+const tapSize = 48.0;
+
 const pill = StadiumBorder();
 
 /// Cards: navy, a 1px line, radius 18 (as in the prototype).
@@ -102,6 +106,7 @@ ThemeData buildTheme() {
     snackBarTheme: const SnackBarThemeData(
       backgroundColor: RaColors.ink,
       contentTextStyle: TextStyle(color: RaColors.onGold, fontWeight: FontWeight.w700),
+      actionTextColor: RaColors.goldInk, // 'Undo', on the cream bar
       behavior: SnackBarBehavior.floating,
     ),
   );

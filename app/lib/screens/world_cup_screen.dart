@@ -179,7 +179,7 @@ class _WorldCupScreenState extends State<WorldCupScreen> {
                 InkWell(
                   onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => TeamScreen(gender: Gender.men, team: r.team))),
                   child: SizedBox(
-                    height: 40,
+                    height: tapSize,
                     child: Row(children: [
                       TeamBadge(c.matchday!.nation(r.team), size: 22),
                       const SizedBox(width: 8),
@@ -221,13 +221,16 @@ class _WorldCupScreenState extends State<WorldCupScreen> {
           for (final x in wc.titleChances.take(10))
             InkWell(
               onTap: () => setState(() => _team = x.team),
-              child: ChanceBar(label: x.team, value: x.pct, scale: top, leading: TeamBadge(feed.nation(x.team), size: 22)),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: tapSize),
+                child: ChanceBar(label: x.team, value: x.pct, scale: top, leading: TeamBadge(feed.nation(x.team), size: 22)),
+              ),
             ),
         ]),
       ),
       const SectionTitle('Where could they end up?'),
       SizedBox(
-        height: 40,
+        height: tapSize,
         child: ListView(scrollDirection: Axis.horizontal, children: [
           for (final t in order)
             Padding(

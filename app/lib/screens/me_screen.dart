@@ -56,7 +56,11 @@ class MeScreen extends StatelessWidget {
                   leading: ClubBadge(c.clubs!.club(id), size: 30),
                   title: Text(c.clubs!.club(id).name, style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text(c.clubs!.league(c.clubs!.club(id).league)?.short ?? '', style: const TextStyle(fontSize: 12, color: RaColors.faint)),
-                  trailing: IconButton(tooltip: 'Stop following', onPressed: () => c.toggleClub(id), icon: const Icon(Icons.close, color: RaColors.faint)),
+                  trailing: IconButton(
+                    tooltip: 'Stop following',
+                    onPressed: () => showUndo(context, 'You’ve stopped following ${c.clubs!.club(id).name}.', c.unfollowClub(id)),
+                    icon: const Icon(Icons.close, color: RaColors.faint),
+                  ),
                   onTap: () => openClub(context, id),
                 ),
             ]),
@@ -73,13 +77,13 @@ class MeScreen extends StatelessWidget {
             const SizedBox(height: 10),
             FilledButton(
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(44)),
-              onPressed: () async {
+              onPressed: c.turningOnAlerts ? null : () async {
                 final ok = await c.turnOnAlerts();
                 if (!ok && context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Alerts are blocked in your phone’s settings.')));
                 }
               },
-              child: const Text('Turn on alerts', style: TextStyle(fontWeight: FontWeight.w700)),
+              child: Text(c.turningOnAlerts ? 'Turning on…' : 'Turn on alerts', style: const TextStyle(fontWeight: FontWeight.w700)),
             ),
           ]),
         )
@@ -247,7 +251,7 @@ class MeScreen extends StatelessWidget {
             c.setAlerts(c.alerts.copyWith(muted: m));
           },
         ),
-        IconButton(tooltip: 'Unfollow $team', icon: const Icon(Icons.close, color: RaColors.faint), onPressed: () => c.toggleFollow(g, team)),
+        IconButton(tooltip: 'Unfollow $team', icon: const Icon(Icons.close, color: RaColors.faint), onPressed: () => showUndo(context, 'You’ve stopped following $team.', c.unfollow(g, team))),
       ]),
     );
   }
@@ -293,10 +297,14 @@ class MeScreen extends StatelessWidget {
     );
     if (yes != true || !context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
+    // The server can take a few seconds: say it's under way, and swap that for the outcome.
+    messenger.showSnackBar(const SnackBar(content: Text('Deleting your data…'), duration: Duration(minutes: 1)));
     try {
       await c.deleteMyData();
+      messenger.removeCurrentSnackBar();
       messenger.showSnackBar(const SnackBar(content: Text('Your data has been deleted.')));
     } catch (_) {
+      messenger.removeCurrentSnackBar();
       messenger.showSnackBar(const SnackBar(content: Text('Couldn’t reach the server. Check your connection and try again.')));
     }
   }
@@ -328,7 +336,8 @@ class _TeamPickerState extends State<_TeamPicker> {
     final c = AppScope.of(context);
     final g = _g ?? c.gender;
     final side = c.matchday!.side(g);
-    final teams = [for (final r in side.ranked) if (_q.isEmpty || r.team.toLowerCase().contains(_q.toLowerCase())) r];
+    final q = _q.trim().toLowerCase(); // phone keyboards add a space after a suggested word
+    final teams = [for (final r in side.ranked) if (r.team.toLowerCase().contains(q)) r];
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.8,
@@ -351,6 +360,11 @@ class _TeamPickerState extends State<_TeamPicker> {
         ),
         Expanded(
           child: ListView(controller: scroll, children: [
+            if (teams.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: EmptyNote('No team called “${_q.trim()}”', 'Check the spelling, or switch between men’s and women’s teams.'),
+              ),
             for (final r in teams)
               CheckboxListTile(
                 secondary: TeamBadge(c.matchday!.nation(r.team)),

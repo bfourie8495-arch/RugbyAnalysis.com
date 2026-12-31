@@ -210,14 +210,16 @@ Future<void> startRoom(BuildContext context, {PinnedMatch? match}) async {
     builder: (_) => _RoomNameDialog(initial: match == null ? 'Rugby chat' : matchTitle(c, match), title: 'New room'),
   );
   if (name == null || !context.mounted) return;
+  final messenger = ScaffoldMessenger.of(context);
+  messenger.showSnackBar(const SnackBar(content: Text('Making your room…'), duration: Duration(minutes: 1)));
   try {
     final r = await c.createRoom(name, match: match);
+    messenger.removeCurrentSnackBar();
     if (!context.mounted) return;
     await openRoom(context, r.id, invite: true);
   } catch (e) {
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Couldn’t make the room. Check your connection and try again.')));
-    }
+    messenger.removeCurrentSnackBar();
+    messenger.showSnackBar(const SnackBar(content: Text('Couldn’t make the room. Check your connection and try again.')));
   }
 }
 
