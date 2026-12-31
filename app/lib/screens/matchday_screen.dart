@@ -5,16 +5,21 @@ import '../models/clubs.dart';
 import '../models/feeds.dart';
 import '../models/format.dart';
 import '../models/rounds.dart';
+import '../models/rugby.dart';
 import '../state/app_controller.dart';
 import '../theme.dart';
 import '../widgets/club_tiles.dart';
 import '../widgets/common.dart';
 import '../widgets/match_tiles.dart';
+import '../widgets/rugby_header.dart';
 import '../widgets/world_cup_strip.dart';
+import 'club_matchday.dart';
 import 'insights_screen.dart';
 import 'me_screen.dart';
+import 'sevens_screen.dart';
 
-/// The first tab. Under the men/women switch, a Results / Fixtures switch: Results (the last few days'
+/// The first tab. With Club or Sevens chosen it shows [ClubMatchday] or [SevensMatchday]; with
+/// International, under the header, a Results / Fixtures switch: Results (the last few days'
 /// scores, then earlier ones) or Fixtures (this weekend's games worth watching, your clubs, every
 /// upcoming Test with the model's pick). It opens on Results just after a weekend. The World Cup strip
 /// and talking points follow either.
@@ -39,14 +44,16 @@ class MatchdayScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context);
+    if (c.rugby == Rugby.club) return const ClubMatchday();
+    if (c.rugby == Rugby.sevens) return const SevensMatchday();
     return RefreshIndicator(
       onRefresh: c.refresh,
       color: RaColors.gold,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          const _Brand(),
-          const SizedBox(height: 10),
+          const RugbyHeader(),
+          const SizedBox(height: 8),
           if (!c.ready) ..._loadingOrError(c) else ..._content(context, c),
         ],
       ),
@@ -82,8 +89,6 @@ class MatchdayScreen extends StatelessWidget {
       (groups[label] ??= []).add(f);
     }
     return [
-      GenderSwitch(value: g, onChanged: c.setGender),
-      const SizedBox(height: 10),
       GamesSwitch(value: view, onChanged: (v) => c.setView(screen, v)),
       if (view == GamesView.results) ...[
         if (recent.isNotEmpty) ...[
@@ -190,19 +195,6 @@ class _ShowAllButton extends StatelessWidget {
         style: const TextStyle(fontWeight: FontWeight.w700),
       ),
     );
-  }
-}
-
-class _Brand extends StatelessWidget {
-  const _Brand();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(children: [
-      const BrandMark(size: 32),
-      const SizedBox(width: 9),
-      Text('RugbyAnalysis', style: displayStyle(19)),
-    ]);
   }
 }
 

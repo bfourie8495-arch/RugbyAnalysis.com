@@ -10,6 +10,8 @@ import '../models/clubs.dart';
 import '../models/feeds.dart';
 import '../models/rounds.dart';
 import '../models/live.dart';
+import '../models/rugby.dart';
+import '../models/sevens.dart';
 import '../services/backend.dart';
 import '../services/chat_service.dart';
 import '../services/feed_service.dart';
@@ -47,9 +49,14 @@ class AppController extends ChangeNotifier {
   TournamentsFeed? tournaments;
   ClubsFeed? clubs; // loaded on its own, so a problem with it never hides the Tests
   bool clubsFailed = false; // the last try at the clubs feed didn't work, and there's no saved copy
+  SevensFeed? sevens; // on its own too, for the same reason
+  bool sevensFailed = false;
   bool loading = false;
   String? error;
   Gender gender = Gender.men;
+
+  /// International, Club or Sevens: what Matchday and Tournaments show. Kept for next time.
+  Rugby rugby = Rugby.international;
   Set<String> follows = {};
 
   /// Clubs you follow, by id ('leinster'), in the order you added them. Kept apart from [follows]
@@ -148,6 +155,7 @@ class AppController extends ChangeNotifier {
   static const _blockedKey = 'blocked';
   static const _seenKey = 'chatSeen';
   static const _showAllKey = 'showAllTests';
+  static const _rugbyKey = 'rugby';
   static const minorCutoff = 12;
 
   /// Loads your saved teams and settings, then the feeds.
@@ -160,6 +168,7 @@ class AppController extends ChangeNotifier {
     final seen = prefs.getString(_seenKey);
     if (seen != null) _seen = {for (final e in (jsonDecode(seen) as Map).entries) '${e.key}': (e.value as num).toInt()};
     showAllTests = prefs.getBool(_showAllKey) ?? false;
+    rugby = Rugby.fromName(prefs.getString(_rugbyKey));
     final saved = prefs.getString(_alertsKey);
     if (saved != null) alerts = AlertPrefs.fromMap((jsonDecode(saved) as Map).cast<String, dynamic>());
     // With an account, the server copy wins (e.g. after reinstalling the app).
@@ -185,6 +194,7 @@ class AppController extends ChangeNotifier {
     loading = true;
     error = null;
     clubsFailed = false;
+    sevensFailed = false;
     notifyListeners();
     try {
       final results = await Future.wait([source.load('matchday'), source.load('tournaments')]);
@@ -199,7 +209,7 @@ class AppController extends ChangeNotifier {
     notifyListeners();
     _startLive();
     if (live == null) unawaited(pollLive());
-    await _loadClubs();
+    await Future.wait([_loadClubs(), _loadSevens()]);
   }
 
   Future<void> _loadClubs() async {
@@ -208,6 +218,16 @@ class AppController extends ChangeNotifier {
     } catch (e) {
       clubsFailed = true;
       debugPrint('Clubs feed: $e');
+    }
+    notifyListeners();
+  }
+
+  Future<void> _loadSevens() async {
+    try {
+      sevens = SevensFeed.fromJson(await source.load('sevens'));
+    } catch (e) {
+      sevensFailed = true;
+      debugPrint('Sevens feed: $e');
     }
     notifyListeners();
   }
@@ -242,6 +262,16 @@ class AppController extends ChangeNotifier {
     if (g == gender) return;
     gender = g;
     notifyListeners();
+  }
+
+  void setRugby(Rugby r) {
+    if (r == rugby) return;
+    rugby = r;
+    notifyListeners();
+    SharedPreferences.getInstance().then((p) => p.setString(_rugbyKey, r.name)).catchError((Object e) {
+      debugPrint('Could not save the kind of rugby: $e');
+      return false;
+    });
   }
 
   bool isFollowing(Gender g, String team) => follows.contains(followKey(g, team));
@@ -563,7 +593,7 @@ class AppController extends ChangeNotifier {
 
 /// The tabs, in order.
 abstract final class AppTab {
-  static const matchday = 0, tournaments = 1, clubs = 2, chat = 3, me = 4;
+  static const matchday = 0, tournaments = 1, chat = 2, me = 3;
 }
 
 /// A chat problem, in words to show the person.

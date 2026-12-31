@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'models/chat.dart';
+import 'models/rugby.dart';
 import 'screens/chat_screen.dart';
 import 'screens/home_shell.dart';
 import 'screens/room_screen.dart';
@@ -52,6 +53,8 @@ class _RugbyAppState extends State<RugbyApp> with WidgetsBindingObserver {
             final ctx = _navigatorKey.currentContext;
             if (ctx != null) openRoom(ctx, room);
           } else {
+            // every alert is about a Test, so show those even if Club or Sevens was left on
+            widget.controller.setRugby(Rugby.international);
             widget.controller.setTab(AppTab.matchday);
           }
         }));

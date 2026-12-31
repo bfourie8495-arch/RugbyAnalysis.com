@@ -28,7 +28,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Serves the real feed copies in test/data instead of the website.
 class FileFeeds implements FeedSource {
-  FileFeeds() : _feeds = {for (final n in ['matchday', 'tournaments', 'clubs']) n: File('test/data/$n.json').readAsStringSync()};
+  FileFeeds() : _feeds = {for (final n in ['matchday', 'tournaments', 'clubs', 'sevens']) n: File('test/data/$n.json').readAsStringSync()};
 
   final Map<String, String> _feeds;
 
@@ -274,7 +274,9 @@ void main() {
 
   testWidgets('Clubs: a competition’s table, then a club you can follow', (tester) async {
     final c = await startApp(tester);
-    await tester.tap(tab('Clubs'));
+    await tester.tap(textIn(MatchdayScreen, 'Club'));
+    await tester.pumpAndSettle();
+    await tester.tap(tab('Tournaments'));
     await tester.pumpAndSettle();
     expect(textIn(ClubsScreen, 'United Rugby Championship'), findsOneWidget);
     await scrollTo(tester, ClubsScreen, textIn(ClubsScreen, 'Glasgow Warriors'));
@@ -286,7 +288,7 @@ void main() {
     expect(c.clubFollows, contains('glasgow'));
     await tester.pageBack();
     await tester.pumpAndSettle();
-    // Your clubs now lead the tab.
+    // Your clubs now lead the page.
     await tester.drag(listOf(ClubsScreen), const Offset(0, 3000));
     await tester.pumpAndSettle();
     expect(textIn(ClubsScreen, 'Your clubs'), findsOneWidget);
