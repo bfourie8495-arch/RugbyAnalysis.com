@@ -157,10 +157,14 @@ def scoreboard(lg, start, end):
     """ESPN accepts a year (YYYY) or month (YYYYMM) in `dates`, not a range, so walk the months."""
     out, seen, y, m = [], set(), start.year, start.month
     while (y, m) <= (end.year, end.month):
-        j = get(f'{SITE}{lg}/scoreboard?dates={y}{m:02d}&limit=1000')
-        for e in (j or {}).get('events') or []:
-            if e['id'] not in seen:
-                seen.add(e['id']); out.append(e)
+        # The month's list has never held a game from its last day (31 October 2026 went missing that way),
+        # so that day is asked for on its own as well.
+        last = (dt.date(y + m // 12, m % 12 + 1, 1) - dt.timedelta(days=1)).day
+        for dates in (f'{y}{m:02d}', f'{y}{m:02d}{last}'):
+            j = get(f'{SITE}{lg}/scoreboard?dates={dates}&limit=1000')
+            for e in (j or {}).get('events') or []:
+                if e['id'] not in seen:
+                    seen.add(e['id']); out.append(e)
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     return out
 
