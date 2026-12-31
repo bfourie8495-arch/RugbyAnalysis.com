@@ -1,0 +1,1402 @@
+{
+ "_about": "Inputs for build_deepdives.py that the results file does not hold, frozen for the edition of 31 December 2026: tries missing from the results file (play-by-play and match reports), points by half in the 2026 Nations Championship [for 1st half, against 1st, for 2nd, against 2nd, Tests], half-time scores of South Africa's 2026 Tests, the World Cup simulation and World Rugby's rankings.",
+ "asof": "2026-12-31",
+ "tries": {
+  "2026-11-06|Ireland": 6,
+  "2026-11-07|Scotland": 3,
+  "2026-11-07|New Zealand": 7,
+  "2026-11-08|England": 7,
+  "2026-11-08|Australia": 3,
+  "2026-11-13|France": 3,
+  "2026-11-14|Wales": 5,
+  "2026-11-14|New Zealand": 4,
+  "2026-11-21|England": 5,
+  "2026-11-21|Ireland": 3,
+  "2026-11-21|France": 7,
+  "2026-11-21|Wales": 4,
+  "2026-11-21|Australia": 4,
+  "2026-11-29|France": 4,
+  "2026-11-29|South Africa": 4
+ },
+ "halves": {
+  "South Africa": [
+   112,
+   66,
+   120,
+   31,
+   6
+  ],
+  "New Zealand": [
+   111,
+   91,
+   93,
+   72,
+   6
+  ],
+  "Ireland": [
+   100,
+   95,
+   95,
+   40,
+   6
+  ],
+  "France": [
+   107,
+   75,
+   129,
+   53,
+   6
+  ],
+  "England": [
+   155,
+   48,
+   130,
+   78,
+   6
+  ],
+  "Scotland": [
+   102,
+   70,
+   109,
+   87,
+   6
+  ],
+  "Australia": [
+   110,
+   74,
+   67,
+   97,
+   6
+  ],
+  "Argentina": [
+   63,
+   94,
+   82,
+   106,
+   6
+  ],
+  "Wales": [
+   73,
+   104,
+   76,
+   76,
+   6
+  ]
+ },
+ "bok_halves": [
+  {
+   "date": "4 Jul",
+   "opp": "England",
+   "ht": [
+    17,
+    14
+   ],
+   "ft": [
+    45,
+    21
+   ]
+  },
+  {
+   "date": "11 Jul",
+   "opp": "Scotland",
+   "ht": [
+    14,
+    14
+   ],
+   "ft": [
+    42,
+    28
+   ]
+  },
+  {
+   "date": "18 Jul",
+   "opp": "Wales",
+   "ht": [
+    19,
+    0
+   ],
+   "ft": [
+    43,
+    0
+   ]
+  },
+  {
+   "date": "8 Aug",
+   "opp": "Argentina",
+   "ht": [
+    10,
+    10
+   ],
+   "ft": [
+    17,
+    10
+   ]
+  },
+  {
+   "date": "22 Aug",
+   "opp": "New Zealand",
+   "ht": [
+    13,
+    12
+   ],
+   "ft": [
+    16,
+    33
+   ]
+  },
+  {
+   "date": "29 Aug",
+   "opp": "New Zealand",
+   "ht": [
+    24,
+    14
+   ],
+   "ft": [
+    33,
+    26
+   ]
+  },
+  {
+   "date": "5 Sep",
+   "opp": "New Zealand",
+   "ht": [
+    12,
+    12
+   ],
+   "ft": [
+    29,
+    24
+   ]
+  },
+  {
+   "date": "12 Sep",
+   "opp": "New Zealand",
+   "ht": [
+    17,
+    14
+   ],
+   "ft": [
+    43,
+    28
+   ]
+  },
+  {
+   "date": "27 Sep",
+   "opp": "Australia",
+   "ht": [
+    17,
+    24
+   ],
+   "ft": [
+    38,
+    42
+   ]
+  },
+  {
+   "date": "7 Nov",
+   "opp": "Italy",
+   "ht": [
+    45,
+    0
+   ],
+   "ft": [
+    66,
+    7
+   ]
+  },
+  {
+   "date": "13 Nov",
+   "opp": "France",
+   "ht": [
+    7,
+    21
+   ],
+   "ft": [
+    19,
+    21
+   ]
+  },
+  {
+   "date": "21 Nov",
+   "opp": "Ireland",
+   "ht": [
+    10,
+    17
+   ],
+   "ft": [
+    17,
+    20
+   ]
+  },
+  {
+   "date": "29 Nov",
+   "opp": "France",
+   "ht": [
+    3,
+    20
+   ],
+   "ft": [
+    34,
+    40
+   ]
+  }
+ ],
+ "sim": {
+  "South Africa": {
+   "pool": "B",
+   "pooltop": 83.0,
+   "win": 13.8,
+   "reach": {
+    "Final": 26.2,
+    "QF": 85.9,
+    "R16": 99.9,
+    "SF": 47.3
+   },
+   "top": {
+    "R16": {
+     "win": 91.1,
+     "opps": [
+      [
+       "Portugal",
+       28.7
+      ],
+      [
+       "Uruguay",
+       14.2
+      ]
+     ]
+    },
+    "QF": {
+     "win": 53.9,
+     "opps": [
+      [
+       "New Zealand",
+       62.1
+      ],
+      [
+       "Australia",
+       30.1
+      ]
+     ]
+    },
+    "SF": {
+     "win": 54.7,
+     "opps": [
+      [
+       "France",
+       48.5
+      ],
+      [
+       "Scotland",
+       12.9
+      ]
+     ]
+    },
+    "Final": {
+     "win": 53.5,
+     "opps": [
+      [
+       "Ireland",
+       32.5
+      ],
+      [
+       "England",
+       18.8
+      ]
+     ]
+    }
+   },
+   "second": {
+    "R16": {
+     "win": 61.0,
+     "opps": [
+      [
+       "England",
+       74.6
+      ],
+      [
+       "Wales",
+       24.6
+      ]
+     ]
+    },
+    "QF": {
+     "win": 62.1,
+     "opps": [
+      [
+       "Australia",
+       50.6
+      ],
+      [
+       "New Zealand",
+       28.5
+      ]
+     ]
+    },
+    "SF": {
+     "win": 59.6,
+     "opps": [
+      [
+       "Ireland",
+       50.4
+      ],
+      [
+       "Argentina",
+       20.7
+      ]
+     ]
+    },
+    "Final": {
+     "win": 49.7,
+     "opps": [
+      [
+       "New Zealand",
+       32.0
+      ],
+      [
+       "France",
+       31.1
+      ]
+     ]
+    }
+   },
+   "second_p": 14.6
+  },
+  "New Zealand": {
+   "pool": "A",
+   "pooltop": 66.1,
+   "win": 20.1,
+   "reach": {
+    "Final": 34.5,
+    "QF": 91.9,
+    "R16": 100.0,
+    "SF": 58.2
+   },
+   "top": {
+    "R16": {
+     "win": 94.0,
+     "opps": [
+      [
+       "Spain",
+       30.6
+      ],
+      [
+       "Canada",
+       24.8
+      ]
+     ]
+    },
+    "QF": {
+     "win": 61.8,
+     "opps": [
+      [
+       "South Africa",
+       75.6
+      ],
+      [
+       "Italy",
+       7.0
+      ]
+     ]
+    },
+    "SF": {
+     "win": 58.4,
+     "opps": [
+      [
+       "France",
+       49.4
+      ],
+      [
+       "Scotland",
+       12.9
+      ]
+     ]
+    },
+    "Final": {
+     "win": 59.2,
+     "opps": [
+      [
+       "Ireland",
+       33.7
+      ],
+      [
+       "England",
+       19.5
+      ]
+     ]
+    }
+   },
+   "second": {
+    "R16": {
+     "win": 88.5,
+     "opps": [
+      [
+       "Japan",
+       52.3
+      ],
+      [
+       "Samoa",
+       21.9
+      ]
+     ]
+    },
+    "QF": {
+     "win": 67.2,
+     "opps": [
+      [
+       "England",
+       59.1
+      ],
+      [
+       "Wales",
+       13.7
+      ]
+     ]
+    },
+    "SF": {
+     "win": 60.8,
+     "opps": [
+      [
+       "Ireland",
+       51.9
+      ],
+      [
+       "Argentina",
+       22.3
+      ]
+     ]
+    },
+    "Final": {
+     "win": 56.1,
+     "opps": [
+      [
+       "France",
+       32.4
+      ],
+      [
+       "South Africa",
+       27.3
+      ]
+     ]
+    }
+   },
+   "second_p": 32.4
+  },
+  "Ireland": {
+   "pool": "D",
+   "pooltop": 72.2,
+   "win": 21.5,
+   "reach": {
+    "Final": 37.9,
+    "QF": 78.8,
+    "R16": 99.9,
+    "SF": 62.0
+   },
+   "top": {
+    "R16": {
+     "win": 88.8,
+     "opps": [
+      [
+       "Georgia",
+       46.1
+      ],
+      [
+       "Italy",
+       35.9
+      ]
+     ]
+    },
+    "QF": {
+     "win": 79.1,
+     "opps": [
+      [
+       "Argentina",
+       58.4
+      ],
+      [
+       "Fiji",
+       20.6
+      ]
+     ]
+    },
+    "SF": {
+     "win": 62.3,
+     "opps": [
+      [
+       "England",
+       32.8
+      ],
+      [
+       "Australia",
+       26.8
+      ]
+     ]
+    },
+    "Final": {
+     "win": 55.5,
+     "opps": [
+      [
+       "France",
+       30.7
+      ],
+      [
+       "New Zealand",
+       23.9
+      ]
+     ]
+    }
+   },
+   "second": {
+    "R16": {
+     "win": 53.0,
+     "opps": [
+      [
+       "France",
+       91.0
+      ],
+      [
+       "Japan",
+       6.4
+      ]
+     ]
+    },
+    "QF": {
+     "win": 77.8,
+     "opps": [
+      [
+       "Wales",
+       38.6
+      ],
+      [
+       "Fiji",
+       23.3
+      ]
+     ]
+    },
+    "SF": {
+     "win": 55.3,
+     "opps": [
+      [
+       "South Africa",
+       42.9
+      ],
+      [
+       "New Zealand",
+       37.5
+      ]
+     ]
+    },
+    "Final": {
+     "win": 63.0,
+     "opps": [
+      [
+       "England",
+       22.5
+      ],
+      [
+       "Scotland",
+       20.3
+      ]
+     ]
+    }
+   },
+   "second_p": 26.2
+  },
+  "France": {
+   "pool": "E",
+   "pooltop": 91.4,
+   "win": 18.1,
+   "reach": {
+    "Final": 30.4,
+    "QF": 67.8,
+    "R16": 99.9,
+    "SF": 53.2
+   },
+   "top": {
+    "R16": {
+     "win": 68.3,
+     "opps": [
+      [
+       "Scotland",
+       63.9
+      ],
+      [
+       "Ireland",
+       26.1
+      ]
+     ]
+    },
+    "QF": {
+     "win": 79.2,
+     "opps": [
+      [
+       "Wales",
+       38.7
+      ],
+      [
+       "Fiji",
+       23.0
+      ]
+     ]
+    },
+    "SF": {
+     "win": 56.9,
+     "opps": [
+      [
+       "South Africa",
+       40.0
+      ],
+      [
+       "New Zealand",
+       38.3
+      ]
+     ]
+    },
+    "Final": {
+     "win": 59.3,
+     "opps": [
+      [
+       "Ireland",
+       34.4
+      ],
+      [
+       "England",
+       18.4
+      ]
+     ]
+    }
+   },
+   "second": {
+    "R16": {
+     "win": 63.0,
+     "opps": [
+      [
+       "Australia",
+       59.0
+      ],
+      [
+       "New Zealand",
+       34.1
+      ]
+     ]
+    },
+    "QF": {
+     "win": 71.1,
+     "opps": [
+      [
+       "England",
+       59.1
+      ],
+      [
+       "Wales",
+       14.8
+      ]
+     ]
+    },
+    "SF": {
+     "win": 60.6,
+     "opps": [
+      [
+       "Ireland",
+       49.0
+      ],
+      [
+       "Argentina",
+       21.7
+      ]
+     ]
+    },
+    "Final": {
+     "win": 60.8,
+     "opps": [
+      [
+       "New Zealand",
+       28.8
+      ],
+      [
+       "South Africa",
+       27.8
+      ]
+     ]
+    }
+   },
+   "second_p": 7.8
+  },
+  "England": {
+   "pool": "F",
+   "pooltop": 75.0,
+   "win": 10.3,
+   "reach": {
+    "Final": 22.0,
+    "QF": 77.8,
+    "R16": 99.9,
+    "SF": 41.5
+   },
+   "top": {
+    "R16": {
+     "win": 78.0,
+     "opps": [
+      [
+       "Italy",
+       46.9
+      ],
+      [
+       "Georgia",
+       36.8
+      ]
+     ]
+    },
+    "QF": {
+     "win": 56.2,
+     "opps": [
+      [
+       "Australia",
+       50.1
+      ],
+      [
+       "New Zealand",
+       29.0
+      ]
+     ]
+    },
+    "SF": {
+     "win": 53.6,
+     "opps": [
+      [
+       "Ireland",
+       50.6
+      ],
+      [
+       "Argentina",
+       21.4
+      ]
+     ]
+    },
+    "Final": {
+     "win": 45.7,
+     "opps": [
+      [
+       "France",
+       29.2
+      ],
+      [
+       "New Zealand",
+       24.4
+      ]
+     ]
+    }
+   },
+   "second": {
+    "R16": {
+     "win": 78.7,
+     "opps": [
+      [
+       "Fiji",
+       55.6
+      ],
+      [
+       "Argentina",
+       27.2
+      ]
+     ]
+    },
+    "QF": {
+     "win": 44.4,
+     "opps": [
+      [
+       "France",
+       61.6
+      ],
+      [
+       "Scotland",
+       22.3
+      ]
+     ]
+    },
+    "SF": {
+     "win": 50.1,
+     "opps": [
+      [
+       "South Africa",
+       41.3
+      ],
+      [
+       "New Zealand",
+       38.3
+      ]
+     ]
+    },
+    "Final": {
+     "win": 52.0,
+     "opps": [
+      [
+       "Ireland",
+       34.1
+      ],
+      [
+       "New Zealand",
+       16.6
+      ]
+     ]
+    }
+   },
+   "second_p": 23.4
+  },
+  "Scotland": {
+   "pool": "D",
+   "pooltop": 27.2,
+   "win": 3.6,
+   "reach": {
+    "Final": 10.4,
+    "QF": 45.0,
+    "R16": 98.9,
+    "SF": 26.7
+   },
+   "top": {
+    "R16": {
+     "win": 76.7,
+     "opps": [
+      [
+       "Georgia",
+       44.8
+      ],
+      [
+       "Italy",
+       37.4
+      ]
+     ]
+    },
+    "QF": {
+     "win": 62.0,
+     "opps": [
+      [
+       "Argentina",
+       58.9
+      ],
+      [
+       "Fiji",
+       20.5
+      ]
+     ]
+    },
+    "SF": {
+     "win": 41.7,
+     "opps": [
+      [
+       "England",
+       33.2
+      ],
+      [
+       "Australia",
+       27.1
+      ]
+     ]
+    },
+    "Final": {
+     "win": 33.5,
+     "opps": [
+      [
+       "Ireland",
+       23.8
+      ],
+      [
+       "New Zealand",
+       22.5
+      ]
+     ]
+    }
+   },
+   "second": {
+    "R16": {
+     "win": 33.2,
+     "opps": [
+      [
+       "France",
+       91.6
+      ],
+      [
+       "Japan",
+       5.9
+      ]
+     ]
+    },
+    "QF": {
+     "win": 60.4,
+     "opps": [
+      [
+       "Wales",
+       37.2
+      ],
+      [
+       "Fiji",
+       22.9
+      ]
+     ]
+    },
+    "SF": {
+     "win": 35.7,
+     "opps": [
+      [
+       "South Africa",
+       41.2
+      ],
+      [
+       "New Zealand",
+       38.8
+      ]
+     ]
+    },
+    "Final": {
+     "win": 35.5,
+     "opps": [
+      [
+       "Ireland",
+       44.0
+      ],
+      [
+       "England",
+       16.6
+      ]
+     ]
+    }
+   },
+   "second_p": 63.7
+  },
+  "Australia": {
+   "pool": "A",
+   "pooltop": 33.6,
+   "win": 7.6,
+   "reach": {
+    "Final": 19.3,
+    "QF": 83.6,
+    "R16": 99.8,
+    "SF": 42.6
+   },
+   "top": {
+    "R16": {
+     "win": 89.0,
+     "opps": [
+      [
+       "Spain",
+       31.1
+      ],
+      [
+       "Canada",
+       25.0
+      ]
+     ]
+    },
+    "QF": {
+     "win": 48.5,
+     "opps": [
+      [
+       "South Africa",
+       76.1
+      ],
+      [
+       "Italy",
+       6.8
+      ]
+     ]
+    },
+    "SF": {
+     "win": 40.5,
+     "opps": [
+      [
+       "France",
+       51.5
+      ],
+      [
+       "Scotland",
+       12.2
+      ]
+     ]
+    },
+    "Final": {
+     "win": 42.4,
+     "opps": [
+      [
+       "New Zealand",
+       32.1
+      ],
+      [
+       "Ireland",
+       29.3
+      ]
+     ]
+    }
+   },
+   "second": {
+    "R16": {
+     "win": 82.3,
+     "opps": [
+      [
+       "Japan",
+       54.0
+      ],
+      [
+       "Samoa",
+       21.2
+      ]
+     ]
+    },
+    "QF": {
+     "win": 53.1,
+     "opps": [
+      [
+       "England",
+       58.1
+      ],
+      [
+       "Wales",
+       14.1
+      ]
+     ]
+    },
+    "SF": {
+     "win": 47.2,
+     "opps": [
+      [
+       "Ireland",
+       50.9
+      ],
+      [
+       "Argentina",
+       22.6
+      ]
+     ]
+    },
+    "Final": {
+     "win": 37.9,
+     "opps": [
+      [
+       "New Zealand",
+       31.4
+      ],
+      [
+       "France",
+       28.1
+      ]
+     ]
+    }
+   },
+   "second_p": 61.2
+  },
+  "Argentina": {
+   "pool": "C",
+   "pooltop": 69.3,
+   "win": 3.1,
+   "reach": {
+    "Final": 10.1,
+    "QF": 75.1,
+    "R16": 99.5,
+    "SF": 27.0
+   },
+   "top": {
+    "R16": {
+     "win": 84.3,
+     "opps": [
+      [
+       "Chile",
+       38.2
+      ],
+      [
+       "Tonga",
+       25.5
+      ]
+     ]
+    },
+    "QF": {
+     "win": 37.3,
+     "opps": [
+      [
+       "Ireland",
+       64.1
+      ],
+      [
+       "Scotland",
+       21.0
+      ]
+     ]
+    },
+    "SF": {
+     "win": 38.5,
+     "opps": [
+      [
+       "England",
+       32.4
+      ],
+      [
+       "Australia",
+       27.8
+      ]
+     ]
+    },
+    "Final": {
+     "win": 29.8,
+     "opps": [
+      [
+       "France",
+       25.3
+      ],
+      [
+       "New Zealand",
+       23.9
+      ]
+     ]
+    }
+   },
+   "second": {
+    "R16": {
+     "win": 58.4,
+     "opps": [
+      [
+       "Wales",
+       65.0
+      ],
+      [
+       "England",
+       23.9
+      ]
+     ]
+    },
+    "QF": {
+     "win": 30.5,
+     "opps": [
+      [
+       "France",
+       62.6
+      ],
+      [
+       "Scotland",
+       20.8
+      ]
+     ]
+    },
+    "SF": {
+     "win": 33.4,
+     "opps": [
+      [
+       "New Zealand",
+       42.0
+      ],
+      [
+       "South Africa",
+       37.0
+      ]
+     ]
+    },
+    "Final": {
+     "win": 35.4,
+     "opps": [
+      [
+       "Ireland",
+       35.4
+      ],
+      [
+       "England",
+       14.9
+      ]
+     ]
+    }
+   },
+   "second_p": 26.5
+  },
+  "Wales": {
+   "pool": "F",
+   "pooltop": 24.1,
+   "win": 1.0,
+   "reach": {
+    "Final": 4.1,
+    "QF": 55.9,
+    "R16": 99.1,
+    "SF": 14.8
+   },
+   "top": {
+    "R16": {
+     "win": 57.9,
+     "opps": [
+      [
+       "Italy",
+       46.0
+      ],
+      [
+       "Georgia",
+       37.6
+      ]
+     ]
+    },
+    "QF": {
+     "win": 33.7,
+     "opps": [
+      [
+       "Australia",
+       50.8
+      ],
+      [
+       "New Zealand",
+       28.1
+      ]
+     ]
+    },
+    "SF": {
+     "win": 32.6,
+     "opps": [
+      [
+       "Ireland",
+       51.9
+      ],
+      [
+       "Argentina",
+       19.2
+      ]
+     ]
+    },
+    "Final": {
+     "win": 20.5,
+     "opps": [
+      [
+       "France",
+       23.8
+      ],
+      [
+       "South Africa",
+       23.5
+      ]
+     ]
+    }
+   },
+   "second": {
+    "R16": {
+     "win": 58.7,
+     "opps": [
+      [
+       "Fiji",
+       56.1
+      ],
+      [
+       "Argentina",
+       26.3
+      ]
+     ]
+    },
+    "QF": {
+     "win": 23.8,
+     "opps": [
+      [
+       "France",
+       62.9
+      ],
+      [
+       "Scotland",
+       20.5
+      ]
+     ]
+    },
+    "SF": {
+     "win": 25.4,
+     "opps": [
+      [
+       "South Africa",
+       43.3
+      ],
+      [
+       "New Zealand",
+       36.9
+      ]
+     ]
+    },
+    "Final": {
+     "win": 27.2,
+     "opps": [
+      [
+       "Ireland",
+       30.8
+      ],
+      [
+       "England",
+       23.7
+      ]
+     ]
+    }
+   },
+   "second_p": 65.5
+  }
+ },
+ "pools": {
+  "A": [
+   "New Zealand",
+   "Australia",
+   "Chile",
+   "Hong Kong"
+  ],
+  "B": [
+   "South Africa",
+   "Italy",
+   "Georgia",
+   "Romania"
+  ],
+  "C": [
+   "Argentina",
+   "Fiji",
+   "Spain",
+   "Canada"
+  ],
+  "D": [
+   "Ireland",
+   "Scotland",
+   "Portugal",
+   "Uruguay"
+  ],
+  "E": [
+   "France",
+   "Japan",
+   "Samoa",
+   "United States"
+  ],
+  "F": [
+   "England",
+   "Wales",
+   "Tonga",
+   "Zimbabwe"
+  ]
+ },
+ "rank": {
+  "South Africa": {
+   "pos": 4,
+   "pts": 89.17
+  },
+  "New Zealand": {
+   "pos": 3,
+   "pts": 90.17
+  },
+  "Ireland": {
+   "pos": 2,
+   "pts": 90.43
+  },
+  "France": {
+   "pos": 1,
+   "pts": 90.58
+  },
+  "England": {
+   "pos": 5,
+   "pts": 87.48
+  },
+  "Scotland": {
+   "pos": 6,
+   "pts": 83.91
+  },
+  "Australia": {
+   "pos": 8,
+   "pts": 82.51
+  },
+  "Argentina": {
+   "pos": 7,
+   "pts": 83.0
+  },
+  "Wales": {
+   "pos": 9,
+   "pts": 79.65
+  }
+ }
+}

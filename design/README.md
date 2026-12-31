@@ -9,6 +9,8 @@ The name is **RugbyAnalysis**, one word, everywhere.
    (`#B9BDC7` on light, `#66748A` on navy). Team colours appear on flags only.
    **Exception, the website:** each team's page keeps that team's colour as its one accent (already one
    accent plus grey). Do not recolour the site's team pages gold. Posts, reels and the app follow rule 1.
+   **Exception, the deep dives (31 Dec 2026):** `/deep-dive/<nation>` and the "Road to 2027" reels wear that nation's
+   colours. The compare page stays navy and gold. Colours and their text pairs are in `build_deepdives.py` (`LOOK`).
 2. **Green and red only mean right and wrong**, and always with a tick or a cross, never colour alone.
 3. **Titles state the finding** ("New Zealand have won 94%"), never the topic ("Head to head").
 4. **Bars start at zero.** A bar's length is the number. For values that sit close together (ranking
